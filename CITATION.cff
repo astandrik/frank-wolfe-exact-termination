@@ -1,0 +1,30 @@
+cff-version: "1.2.0"
+message: "Cite this version for the proof files and computations. Cite the companion preprint for the mathematical results."
+type: software
+title: "Lean proofs and examples for exact termination of Frank–Wolfe on polytopes"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+license: MIT
+abstract: >-
+  This Lean 4 project studies exact termination of classical Frank–Wolfe with a vertex oracle. It includes results on finite hitting times, vertex minimizers and a fixed tetrahedron with no common termination time. Python scripts check first hits, relative errors and examples with exact arithmetic.
+  The original paper, figures and explanatory text are licensed separately under CC BY 4.0.
+keywords:
+  - "Frank–Wolfe algorithm"
+  - "conditional gradient"
+  - "exact line search"
+  - "finite termination"
+  - "polytopes"
+  - "strong convexity"
+  - "hitting time"
+  - "Lean 4"
+references:
+  - type: article
+    title: "Exact termination of Frank–Wolfe on polytopes"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    license: CC-BY-4.0

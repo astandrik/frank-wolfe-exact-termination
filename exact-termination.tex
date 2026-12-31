@@ -1,0 +1,1452 @@
+% Exact termination of Frank–Wolfe on polytopes
+% Anton Standrik, preprint v1. CC BY 4.0. See NOTICE.txt in the companion archive.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=28mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,graphicx}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{navy}{HTML}{154E74}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{quiet}{HTML}{465E70}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=navy,
+ pdfauthor={Anton Standrik},
+ pdftitle={Exact termination of Frank–Wolfe on polytopes},
+ pdfsubject={Preprint v1 (CC BY 4.0). Pointwise termination, uniform horizons and sharp hitting-time bounds},
+ pdfkeywords={Frank-Wolfe, conditional gradient, vertex optimum, exact line search, hitting time}}
+\urlstyle{same}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal V}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\coderef}[1]{{\small\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@preprint{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\hbox to\textwidth{\footnotesize\sffamily\color{quiet}%
+   A.\ Standrik\hfil Exact termination on polytopes}}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hbox to\textwidth{\footnotesize\sffamily\color{quiet}%
+   Preprint v1\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{preprint}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\small\sffamily\color{quiet} Preprint v1 \quad 31 December 2026 \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+ \vspace{1.0em}
+ {\LARGE\bfseries\color{ink} Exact termination of Frank--Wolfe\\[3pt]on polytopes\par}
+ \vspace{.85em}
+ {\large Anton Standrik}\quad{\footnotesize\sffamily\href{https://orcid.org/0009-0004-3091-4951}{ORCID 0009-0004-3091-4951}\par}
+\end{center}
+
+\begin{abstract}
+We study the first exact visit of the classical Frank--Wolfe method
+to the minimizer on a fixed polytope. The oracle returns a vertex
+and the line search is exact. For a positive-definite quadratic,
+every run terminates if and only if the minimizer is a vertex or
+the affine dimension is at most one. At a nonvertex minimizer,
+two successive vertices bound all finite hitting times.
+At a minimizing vertex, every run terminates for any smooth convex
+objective with a unique minimizer. In the plane there is a common
+time bound. Under strong convexity we obtain a logarithmic bound
+in the reciprocal starting distance without strict complementarity.
+This order is attained on a fixed rational tetrahedron along
+a sequence of interior starts with unique pre-hit oracle choices.
+On this tetrahedron the absolute objective errors decay uniformly
+at a geometric rate, yet at each fixed iteration the supremum of
+the relative error over all nonoptimal starts and admissible choices
+is one. More generally, at a vertex under strong
+convexity, any fixed number of steps giving a uniform strict
+relative improvement implies a common termination time. We include
+a smooth strictly convex quartic that rules out the logarithmic
+estimate under strict convexity alone.
+\end{abstract}
+
+\section{Two questions about one fixed problem}\label{sec:intro}
+
+Consider minimizing squared Euclidean norm over the tetrahedron
+\begin{equation}\label{eq:poly}
+ P_*=\conv\{0,(1,2,0),(1,-2,0),(-1,0,1)\}.
+\end{equation}
+For integer $k\ge4$, start at $2^{-k}(-2,1,3)$ and use the Frank--Wolfe
+method with exact line search. For $k=4$ it reaches zero in six
+steps. For $k=32$ it takes 43 steps. For $k=1024$ it takes 1389.
+Every start in this sequence is rational, and the linear minimizer
+is unique at every step before arrival. The starting distance is
+divided by two whenever $k$ increases by one.
+
+This behavior raises a question that an objective-error bound alone
+does not answer. Can the algorithm reach the optimum in finitely many
+steps from every point of a single polytope, yet require arbitrarily
+many steps as the starting point varies?
+
+\paragraph{The algorithm.}
+Throughout, $P=\conv\A$ is a nonempty polytope in a finite-dimensional
+Euclidean space, $\A$ its vertex set, and $D=\diam P$. The objective
+$f$ is convex with a unique minimizer $c$ on $P$. Its derivative
+$g(x)=\nabla f(x)$ is $L$-Lipschitz on $P$, where $L>0$ is an upper
+bound. It suffices that the derivative be taken relative to $P$.
+Choose any $x_0\in P$. For $i\ge0$ take
+\begin{equation}\label{eq:run}
+\begin{aligned}
+ v_i&\in\arg\min_{v\in\A}\inner{g(x_i)}{v},\\
+ t_i&\in\arg\min_{0\le t\le1} f\big((1-t)x_i+tv_i\big),\\
+ x_{i+1}&=(1-t_i)x_i+t_iv_i .
+\end{aligned}
+\end{equation}
+The linear oracle returns one vertex. The choice of vertex and of
+step length may vary at each tie. All computations in the definition
+are exact. In particular, reaching a prescribed objective tolerance
+does not constitute a hit.
+
+\paragraph{Quantifiers.}
+For a run let $T=\min\{i\ge0:x_i=c\}$ with $\min\varnothing=\infty$.
+Once the minimizer is reached, every later iterate equals it by
+uniqueness. The oracle can still select a different vertex, in which case the
+line search takes a zero step. All descriptions of the path
+to the minimizer concern the choices with $i<T$. We distinguish the following
+properties, each with $P$ and $f$ fixed.
+\begin{description}
+\item[Pointwise termination.] Every run from every feasible start has
+$T<\infty$.
+\item[Uniform finite horizon.] There is an integer $N$ such that
+every run with $T<\infty$ has $T\le N$.
+\end{description}
+The second property says that $x_N=c$ decides whether the run will
+ever hit $c$. It allows runs that never do so.
+
+\begin{theorem}[Location of the minimum]\label{thm:main}
+For a positive-definite quadratic objective, the following statements
+hold under \eqref{eq:run}.
+\begin{enumerate}
+\item Pointwise termination holds if and only if $c$ is a vertex
+or $\dim\operatorname{aff} P\le1$.
+\item At every nonvertex minimizer there is a uniform finite
+horizon. At a vertex such a horizon can fail, even for squared
+norm on \eqref{eq:poly}.
+\item In affine dimension at most two a uniform finite horizon always
+exists. Thus dimension three is the first in which it can fail.
+\end{enumerate}
+\end{theorem}
+
+The vertex assertion extends to smooth convex functions. For a
+nontrivial polytope and a vertex $c$ write
+\begin{equation}\label{eq:width}
+ d_c=\dist\bigl(c,\conv(\A\setminus\{c\})\bigr)>0,\qquad
+ r_0=\|x_0-c\|.
+\end{equation}
+
+\begin{theorem}[Time at a vertex]\label{thm:vertexintro}
+A unique vertex minimizer is reached in finite time under
+\eqref{eq:run}. If $f$ is also $\mu$-strongly convex, $\mu>0$,
+then for $x_0\ne c$,
+\begin{equation}\label{eq:order}
+ T\le C_0+C_1\log(D/r_0),
+\end{equation}
+where $C_0,C_1$ can be chosen as functions only of
+$(L/\mu)(D/d_c)^2$. On the fixed tetrahedron \eqref{eq:poly}
+with $f(x)=\|x\|^2$ and $x_0=\eps(-2,1,3)$,
+\[
+ T=\log_{5/3}(1/\eps)+O(1)\qquad(\eps\downarrow0)
+\]
+uniformly over tie choices. The logarithmic order in
+\eqref{eq:order} is therefore sharp.
+\end{theorem}
+
+For a strongly convex objective with a vertex minimizer this gives
+the absolute geometric bound
+$f(x_i)-f(c)\le C\lambda^i$, $0<\lambda<1$, with constants
+independent of the start. In the tetrahedron example the ratio of
+the penultimate objective gap to the initial gap tends to $9/14$.
+In fact, the worst relative gap at each fixed index has supremum
+one. Theorem~\ref{thm:relative} explains this as a consequence of
+unbounded termination times, with no computation on the tetrahedron.
+In the plane a common bound holds at a vertex even without strong
+convexity, by Theorem~\ref{thm:smoothplane}.
+
+\subsection{Related work}
+
+The method goes back to Frank and Wolfe \cite{FW}. For the squared
+norm it is also studied as Gilbert's algorithm. In a triangle,
+Gilbert \cite[\S5, Example~1]{Gilbert} identified the starting
+points giving finite termination as a particular segment. Growth
+of the support on a simplex provides a classical example with a
+prescribed finite trajectory length \cite[Example~2.7]{Braun}.
+The usual $O(1/i)$ guarantee concerns the objective gap
+\cite[Theorem~1]{Jaggi}. The first exact visit asks a different
+question even when $c$ is known in advance.
+
+Garber \cite[Theorem~4]{Garber} proves finite convergence of
+ordinary Frank--Wolfe with line search when the minimizer is a
+vertex and strict complementarity holds. In the present notation
+that assumption gives a positive lower bound on
+$\inner{g(c)}{v-c}$ over $v\ne c$. It yields a bound independent
+of the starting point. On \eqref{eq:poly} we have $g(c)=0$.
+The separating functional in our proof comes from the geometry of
+the vertex and need not agree with the derivative. The parameter
+$d_c$ in \eqref{eq:width} is the separation for a single vertex
+face in the definition of facial distance \cite{Deza}.
+
+Li, Condat and Richt\'arik \cite[Appendix~F, Proposition~9]{Li}
+give a family of pyramids for which exact line search reaches
+the apex in precisely $q$ updates from the specified initialization.
+The dimension grows with $q$. In our example a single polytope,
+a single objective and four vertices suffice for arbitrarily large
+finite times. The result concerns the standard segment update.
+Methods that store a set of atoms and minimize over their convex
+hull can have different stopping behavior.
+
+For comparison, local dual sharpness around $\{c\}$
+\cite[Definition~3.1]{Pokutta} requires $A_0,\rho_0>0$ and $p\ge2$
+such that for every $x\in P$ with $\|x-c\|<\rho_0$ and every
+linear objective $g$, the fixed oracle selection $s(g)$ satisfies
+\[
+ A_0\|g\|\,\|x-s(g)\|^p\le\inner{g}{x-s(g)}.
+\]
+In the tetrahedron take a nonzero functional whose minimizing
+face is an edge through $c$. Interior points of the edge approach
+$c$ with zero linear gap and positive distance to the selected
+vertex. The distance to the entire minimizing face would instead
+be zero. Thus the condition on the selected atom fails here.
+
+\paragraph{Outline.}
+Section~\ref{sec:vertex} proves the general vertex bound by
+contracting a difference of two objective values strictly before
+termination. Section~\ref{sec:tetra} gives the matching fixed
+example. Section~\ref{sec:plane} proves the planar result by
+ordering the directions of selected vertices.
+Section~\ref{sec:other} handles nonvertex minima, and
+Section~\ref{sec:sphere} gives a second bound in terms of the
+last linear score. It is sharp for equal-norm vertices. Section~\ref{sec:flat} examines the role of strong
+convexity. Section~\ref{sec:lean} records the scope of the formal
+proofs and the separate numerical checks.
+
+\section{A minimizing vertex}\label{sec:vertex}
+
+We use the Euclidean norm and identify linear functionals with
+vectors. The proof of the upper bound also works in a normed space
+with the corresponding dual pairing. For $x,y\in P$ use the
+first-order inequalities
+\begin{equation}\label{eq:models}
+ \frac{\mu}{2}\|y-x\|^2
+ \le f(y)-f(x)-\inner{g(x)}{y-x}
+ \le \frac{L}{2}\|y-x\|^2.
+\end{equation}
+The left inequality is the supporting inequality for strong
+convexity, with $\mu=0$ allowed. The right one follows by integrating
+the derivative on the segment from $x$ to $y$. Both statements
+require information only along feasible displacements.
+
+Suppose $c\in\A$. The singleton case has $T=0$, so assume $D>0$.
+Fix a functional $h$ satisfying
+\begin{equation}\label{eq:expose}
+ \inner{h}{v-c}\ge1\quad(v\in\A\setminus\{c\}),\qquad
+ H=\|h\|.
+\end{equation}
+For example, let $p$ be the closest point to $c$ in
+$\conv(\A\setminus\{c\})$. The projection inequality gives
+$\inner{p-c}{v-c}\ge\|p-c\|^2$. Thus $h=(p-c)/d_c^2$ works
+with $H=1/d_c$. Any admissible $h$ has $DH\ge1$.
+
+\subsection{Separation before the last step}
+
+Write $g_i=g(x_i)$, $E_i=f(x_i)-f(c)$, and
+$G_i=\inner{g_i}{x_i-v_i}$. The oracle minimizes the linear
+functional over all of $P$. First-order optimality at $c$ and
+\eqref{eq:models} imply
+\begin{equation}\label{eq:gap}
+ E_i\ge\frac{\mu}{2}\|x_i-c\|^2,\qquad
+ G_i\ge E_i+\frac{\mu}{2}\|x_i-c\|^2\ge\mu\|x_i-c\|^2.
+\end{equation}
+The trial fraction $s\in[0,1]$ gives
+\begin{equation}\label{eq:trial}
+ E_{i+1}\le E_i-sG_i+\frac{LD^2}{2}s^2
+ \le (1-s)E_i+\frac{LD^2}{2}s^2 .
+\end{equation}
+Consequently $E_{i+1}\le E_i$, $E_1\le LD^2/2$, and
+\begin{equation}\label{eq:classical}
+ E_i\le\frac{2LD^2}{i+2}\qquad(i\ge1).
+\end{equation}
+The last estimate follows by induction with $s=2/(i+2)$.
+
+\begin{lemma}\label{lem:sep}
+For $r_0=\|x_0-c\|>0$, at every index before the first hit,
+\begin{equation}\label{eq:distance}
+ \inner{h}{x_i-c}\ge r_0/D,\qquad
+ \|x_i-c\|\ge r_0/(DH).
+\end{equation}
+In particular every run hits $c$ in finite time.
+\end{lemma}
+\begin{proof}
+In any convex representation of $x_0$ by the vertices, the total
+weight away from $c$ is at least $r_0/D$. Apply \eqref{eq:expose}
+to obtain the first bound at time zero. An update toward any vertex
+other than $c$ preserves this lower bound because $r_0/D\le1$.
+An update toward $c$ reaches $c$ by uniqueness. Conversely, a
+segment between two feasible points different from $c$ cannot
+contain the extreme point $c$. This proves \eqref{eq:distance}.
+
+In the absence of a hit, all iterates would lie in the compact set
+of feasible points of distance at least $r_0/(DH)$ from $c$.
+On this set the continuous objective has a strictly positive
+minimum gap, contradicting \eqref{eq:classical}.
+\end{proof}
+
+The lower bound on distance in \eqref{eq:distance} depends on
+the start. For $\mu>0$ the direct combination of
+\eqref{eq:distance}, \eqref{eq:gap} and \eqref{eq:classical}
+would give a time bound of order $r_0^{-2}$. We now obtain a
+logarithmic one.
+
+\subsection{Contraction up to a fixed endpoint}
+
+For the rest of this section suppose $0<\mu\le L$. Define
+\begin{equation}\label{eq:param}
+ K=\frac{L}{\mu}D^2H^2,\qquad J=\ceil{16K},\qquad
+ \rho=1-\frac{1}{4K}.
+\end{equation}
+We have $K\ge1$ and $0<\rho<1$. Equations~\eqref{eq:classical}
+and~\eqref{eq:gap} imply $H\|x_i-c\|\le1/2$ for $i\ge J$.
+
+\begin{lemma}[One step and the remaining decrease]\label{lem:drop}
+For $i\ge1$,
+\begin{equation}\label{eq:one}
+ f(x_i)-f(x_{i+1})\ge\frac{G_i^2}{2LD^2}.
+\end{equation}
+For every $J\le i\le k<T$,
+\begin{equation}\label{eq:whole}
+ f(x_i)-f(x_k)\le\frac{2H^2}{\mu}G_i^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:trial} take $s=1$ in the first inequality. Since
+$0\le E_{i+1}$ and $E_i\le LD^2/2$, it follows that $G_i\le LD^2$
+for $i\ge1$. Thus $s=G_i/(LD^2)$ is an admissible trial, which
+gives \eqref{eq:one}. This works also for a full minimizing step.
+
+For \eqref{eq:whole} fix $i$ and use the single linear functional
+\[
+ \ell_i=g_i+2G_i h.
+\]
+Each atom $v_j$ with $i\le j<k$ differs from $c$, since the
+endpoint $x_k$ precedes the hit. At the \emph{fixed} point $x_i$,
+\[
+ \inner{g_i}{v_j-x_i}\ge-G_i,\qquad
+ \inner{h}{v_j-x_i}\ge 1-H\|x_i-c\|\ge\tfrac12 .
+\]
+Hence $\inner{\ell_i}{v_j-x_i}\ge0$ for all these atoms.
+The point $x_k$ belongs to the convex hull of $x_i$ and those
+atoms. Putting $d=x_k-x_i$, we obtain
+$\inner{\ell_i}{d}\ge0$. The lower inequality in \eqref{eq:models}
+therefore gives
+\[
+ f(x_i)-f(x_k)\le 2HG_i\|d\|-\frac{\mu}{2}\|d\|^2
+ \le\frac{2H^2}{\mu}G_i^2 .
+\]
+No continuity of the oracle selection is used.
+\end{proof}
+
+Combining the two estimates, we obtain for $J\le i<k<T$
+\begin{equation}\label{eq:contraction}
+ f(x_{i+1})-f(x_k)
+ \le \rho\bigl(f(x_i)-f(x_k)\bigr).
+\end{equation}
+The endpoint $k$ may be chosen once and kept fixed while the
+inequality is iterated. The exclusion of $k=T$ matters. At the final
+step the chosen vertex is $c$, which violates the second inequality
+used to construct $\ell_i$.
+
+\begin{theorem}[Explicit time bound]\label{thm:bound}
+Under \eqref{eq:models} with $0<\mu\le L$, let $c$ be a minimizing
+vertex and $x_0\ne c$. For every $h$ satisfying \eqref{eq:expose},
+\begin{equation}\label{eq:time}
+ \boxed{\displaystyle
+ T\le J+2+\frac{2\log K+4\log(D/r_0)}{-\log\rho}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The claim is immediate for $T\le J+2$. Otherwise choose $k=T-1$
+in \eqref{eq:contraction} and put $R_i=f(x_i)-f(x_{T-1})$.
+As $R_J\le LD^2/2$, iteration gives
+\[
+ R_{T-2}\le \rho^{T-2-J}\,\frac{LD^2}{2}.
+\]
+The left side is the decrease in the step just before the last one.
+By \eqref{eq:one}, \eqref{eq:gap} and \eqref{eq:distance},
+\[
+ R_{T-2}\ge\frac{\mu^2}{2LD^2}
+            \left(\frac{r_0}{DH}\right)^4 .
+\]
+It follows that $\rho^{T-2-J}\ge K^{-2}(r_0/D)^4$. Taking logarithms
+proves \eqref{eq:time}. The choice $H=1/d_c$ gives the upper bound
+in Theorem~\ref{thm:vertexintro}.
+\end{proof}
+
+\begin{corollary}[An absolute error bound]\label{cor:uniformerror}
+Let $\lambda=\rho^{1/4}$. For every run and every $i\ge0$,
+\begin{equation}\label{eq:abs}
+ E_i\le
+ \left(\|g(c)\|+\frac{LD}{2}\right)D\sqrt K\,
+ \lambda^{\,i-J-1}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $x_i\ne c$, then $T\ge i+1$. Solving \eqref{eq:time} for the
+starting distance gives $r_0\le D\sqrt K\,\lambda^{i-J-1}$.
+Also $E_i\le E_0\le(\|g(c)\|+LD/2)r_0$ by \eqref{eq:models}
+at $c$. If $x_i=c$ the claim is automatic.
+\end{proof}
+
+The uniform estimate comes from a restriction on which starts can
+still be active at a given time. Those with a large initial distance
+have already terminated. The remaining ones have a small initial
+absolute error. This argument gives no decay relative to that
+initial error.
+
+\subsection{A fixed relative improvement forces termination}
+
+There is a sharp distinction between absolute and relative error
+even on one fixed problem. Continue to assume $\mu>0$ and a minimizing
+vertex $c$. The polytope is nonsingleton. For each $i\ge0$ let
+\[
+ R(i)=\sup\left\{\frac{E_i}{E_0}:
+       \text{admissible runs with }x_0\ne c\right\}.
+\]
+
+\begin{theorem}[Relative error]\label{thm:relative}
+Every run with $J\le i<T$ satisfies
+\begin{equation}\label{eq:lowerrel}
+ E_i\ge \gamma E_0,\qquad \gamma=\min\{1/2,1/K\}.
+\end{equation}
+The following three properties are equivalent.
+\begin{enumerate}
+\item There is an $N$ by which every run has reached $c$.
+\item $R(i)\to0$ as $i\to\infty$.
+\item $R(n)<1$ for some $n\ge1$.
+\end{enumerate}
+Consequently, if the finite hitting times are unbounded, then
+$R(n)=1$ at every fixed $n$.
+\end{theorem}
+
+\begin{proof}
+Set $a=\inner{g(c)}{x_0-c}\ge0$ and $\ell=g(c)+a h$.
+Then $\inner{\ell}{x_0-c}\ge a$. Every atom $v\ne c$ also satisfies
+$\inner{\ell}{v-c}\ge a$ by first-order optimality and
+\eqref{eq:expose}. All steps producing $x_i$ before the first hit
+use only these atoms. The lower bound propagates by convexity.
+For $J\le i<T$ we have $\inner{h}{x_i-c}\le1/2$, so
+$\inner{g(c)}{x_i-c}\ge a/2$. Combining \eqref{eq:models} and
+\eqref{eq:distance} gives
+\[
+ E_i\ge\frac a2+\frac{\mu r_0^2}{2D^2H^2},\qquad
+ E_0\le a+\frac L2r_0^2 .
+\]
+This proves \eqref{eq:lowerrel}.
+
+The first property implies the second, which implies the third.
+If $R(n)<1$, choose $k$ with $kn\ge J$ and $R(n)^k<\gamma$.
+Each suffix is again an admissible run. Applying the same
+$n$-step estimate to successive blocks gives
+$E_{kn}\le R(n)^k E_0$. This remains true if a block starts at
+$c$, since $c$ is absorbing. By \eqref{eq:lowerrel} all runs have
+hit by $kn$. Finally $R(n)\le1$ by monotonicity.
+\end{proof}
+
+\section{Unbounded finite times on four vertices}\label{sec:tetra}
+
+Let $q(x)=\|x\|^2$ on the tetrahedron $P_*$ of \eqref{eq:poly},
+and write
+\[
+ u=(1,2,0),\qquad v=(1,-2,0),\qquad w=(-1,0,1).
+\]
+For $0<\eps\le1/16$ take $x_0=\eps(-2,1,3)$. Its barycentric
+weights at $u,v,w,0$ are $3\eps/4,\eps/4,3\eps,1-4\eps$.
+They are positive and the three nonzero vertices are linearly
+independent. In particular these starts are interior points.
+
+\begin{theorem}[A fixed tetrahedron]\label{thm:tetra}
+Every run on $P_*$ reaches zero. For the stated starts let $T_0$
+be the first time under the rule that selects zero whenever it
+is a minimizer of the linear objective. Then
+\begin{equation}\label{eq:sharp}
+ 2+\log_{5/3}\!\left(1+\frac{4}{45\eps}\right)
+ \le T_0\le
+ 2+\ceil{\log_{5/3}\!\left(1+\frac{6}{5\eps}\right)}.
+\end{equation}
+Every allowed run from the same point has $T\in\{T_0,T_0+1\}$.
+For $\eps=1/m$ with integer $m\ge16$ all pre-hit choices are unique.
+For every tie rule,
+\begin{equation}\label{eq:relative}
+ \frac{q(x_{T-1})}{q(x_0)}\ge\frac8{35},\qquad
+ \left|\frac{q(x_{T-1})}{q(x_0)}-\frac9{14}\right|\le4\eps .
+\end{equation}
+\end{theorem}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.98\linewidth]{figs/times.pdf}
+\caption{One tetrahedron, one objective and $x_0=2^{-k}(-2,1,3)$.
+Left, first hitting times for integral $4\le k\le32$. The shaded
+region uses \eqref{eq:sharp}, with the ceiling bounded above by its
+argument plus one. Right, the objective relative to its starting
+value for four choices of $k$. Dots mark the last positive value
+and the hit. Lines join the iterates.}
+\label{fig:time}
+\end{figure}
+
+\subsection{Two alternating choices}
+
+It suffices to use $x_i\cdot a$ as the score of a vertex $a$,
+since the gradient is $2x_i$. Put $Q_i=q(x_i)$.
+The starting scores at $u,v,w,0$ are $0,-4\eps,5\eps,0$.
+Thus $v$ is selected first, with fraction
+\begin{equation}\label{eq:firststep}
+ t_0=\frac{4\eps+14\eps^2}{5+8\eps+14\eps^2}.
+\end{equation}
+Before the hit, every update toward a nonzero vertex is interior.
+The initial directional derivative is negative by
+\eqref{eq:gap}. A full step would increase the objective, since
+$Q_i\le Q_0=14\eps^2<2$ and the squared norms of all nonzero
+vertices are at least two. Orthogonality at the projected point
+therefore gives
+\begin{equation}\label{eq:station}
+ x_{i+1}\cdot v_i=Q_{i+1}
+ \quad\text{whenever }v_i\ne0,\quad i<T .
+\end{equation}
+
+The vector $h=(1,0,2)$ has score one on each nonzero vertex
+and $h\cdot x_0=4\eps$. Until the hit,
+\begin{equation}\label{eq:qbracket}
+ h\cdot x_i\ge4\eps,\qquad
+ \frac{16}{5}\eps^2\le Q_i\le14\eps^2 .
+\end{equation}
+The lower bound is Cauchy--Schwarz. Write $x_i=(X,Y,Z)$.
+After the first step the two scores at $v,u$ are respectively
+$Q_1$ and $-3t_0$, since $u\cdot v=-3$.
+We claim by induction that at $x_i$ for $1\le i<T$ the choices
+so far have all belonged to $\{u,v\}$, the two scores are at most
+$14\eps^2$, and the last chosen vertex has score $Q_i$. Indeed these inequalities
+give $X\le14\eps^2$ and
+\[
+ w\cdot x_i=\frac{h\cdot x_i-3X}{2}
+   \ge 2\eps-21\eps^2>0.
+\]
+The last chosen vertex has positive score. If zero is not chosen
+next, the other vertex of the pair must be. After an update of
+fraction $t$, the old vertex has score $(1-t)Q_i-3t\le Q_i$,
+and the new one satisfies \eqref{eq:station}. This proves the claim.
+
+\subsection{The time of the change of sign}
+
+For $1\le i<T$ let $-a_i$ denote the score at the other vertex of the
+pair. Thus $a_1=3t_0$ and $2\eps\le a_1\le3\eps$ by
+\eqref{eq:firststep}. As long as $a_i>0$, direct projection gives
+\begin{equation}\label{eq:rec}
+ t_i=\frac{Q_i+a_i}{5+Q_i+2a_i},\qquad
+ a_{i+1}=\frac{3a_i-(2+a_i)Q_i}{5+Q_i+2a_i}.
+\end{equation}
+The squared norm $Q_i$ is of order $\eps^2$ throughout this
+part of the orbit, while the first value of $a_i$ is of order
+$\eps$. The ratio between these two scales is the source of
+the logarithm.
+
+Put $\gamma=3/5$. Equation~\eqref{eq:rec} implies $a_i\le3\eps$
+on its positive stretch. More precisely,
+\begin{equation}\label{eq:recineq}
+ \eps^2\le
+ \gamma a_i-a_{i+1}
+ =\frac{(2+8a_i/5)Q_i+6a_i^2/5}{5+Q_i+2a_i}
+ \le9\eps^2 .
+\end{equation}
+Indeed the denominator lies between five and six. By
+\eqref{eq:qbracket} the numerator is at least $32\eps^2/5$
+and at most $(2+3/10)14\eps^2+(54/5)\eps^2=43\eps^2$.
+
+Denote by $N$ the first index $i\ge1$ for which $a_i\le0$.
+The inequalities imply that $N$ is finite. Indeed the upper estimate below is eventually negative if the
+recurrence continues. Through $i=N$ the two estimates are
+\begin{align*}
+ a_i&\ge (2\eps+\tfrac{45}{2}\eps^2)\gamma^{i-1}
+                         -\tfrac{45}{2}\eps^2,\\
+ a_i&\le (3\eps+\tfrac{5}{2}\eps^2)\gamma^{i-1}
+                         -\tfrac{5}{2}\eps^2 .
+\end{align*}
+Use the lower estimate at $N$ and the upper estimate at $N-1$,
+where $a_{N-1}>0$. They imply
+\[
+ (5/3)^{N-1}\ge1+\frac4{45\eps},\qquad
+ (5/3)^{N-2}<1+\frac6{5\eps}.
+\]
+Since $T_0=N+1$, these are precisely the bounds
+\eqref{eq:sharp}. When $a_N=0$, a tie may be resolved by taking
+one more nonzero vertex. The same projection then gives
+$a_{N+1}=-2Q_N/(5+Q_N)<0$, so the very next choice is zero.
+No other tie can change the run before the hit. In particular
+\begin{equation}\label{eq:five}
+ |T-\log_{5/3}(1/\eps)|\le5 .
+\end{equation}
+For the last assertion, $(5/3)^6>45/4$ and
+$\eps+6/5<5/3$ bound the two additive constants in
+\eqref{eq:sharp}, even after the possible extra step.
+
+\subsection{Rational starts without ties}
+
+Before zero is chosen, the iterates lie in the plane
+\begin{equation}\label{eq:plane}
+ Z=C(1-X),\qquad C=\frac{3\eps}{1+2\eps},
+\end{equation}
+which contains $x_0,u,v$. A tie for the minimum with zero would imply
+$Y=\pm X/2$ and $Q_i=2X$ by \eqref{eq:station}. Hence
+\[
+ (5+4C^2)X^2-8(1+C^2)X+4C^2=0.
+\]
+The discriminant is $16(4+3C^2)$. For $\eps=1/m$, all iterates
+are rational by the projection formulas. A rational root would
+force $4(m+2)^2+27$ to be an integer square. It is congruent to
+three modulo four. This proves uniqueness of the minimizing vertex
+at every pre-hit step for the reciprocal integer starts.
+
+\subsection{The objective just before the hit}
+
+Both scores $X+2Y$ and $X-2Y$ lie in $[0,14\eps^2]$ at time $T-1$.
+Thus $0\le X\le14\eps^2$ and $|Y|\le7\eps^2$.
+Equation~\eqref{eq:plane} gives
+$3\eps-9\eps^2\le Z\le3\eps$, since $14\eps\le1$.
+In particular
+\[
+ 9\eps^2-54\eps^3
+ \le Q_{T-1}\le9\eps^2+245\eps^4 .
+\]
+Divide by $14\eps^2$ and use \eqref{eq:qbracket} as well to obtain
+\eqref{eq:relative}. This completes the proof of
+Theorem~\ref{thm:tetra}, since pointwise termination on the entire
+polytope follows from Lemma~\ref{lem:sep}. It also proves sharpness
+in Theorem~\ref{thm:vertexintro} because $r_0=\sqrt{14}\eps$.
+
+\begin{corollary}\label{cor:relative}
+For $P_*$ and $q$ there are constants $C>0$ and $0<\lambda<1$
+such that $q(x_i)\le C\lambda^i$ for all starts and all $i$.
+At every fixed index $n$, the supremum of $q(x_n)/q(x_0)$ over
+nonzero starts and admissible runs is one.
+\end{corollary}
+\begin{proof}
+The first assertion is Corollary~\ref{cor:uniformerror}.
+Theorem~\ref{thm:tetra} supplies unbounded finite times.
+The second assertion follows from Theorem~\ref{thm:relative}.
+\end{proof}
+
+The supremum in this corollary is over the entire polytope. On
+the particular starting ray of Theorem~\ref{thm:tetra} we have
+\[
+ \frac{Q_1}{Q_0}
+ =1-\frac{(4+14\eps)^2}{14(5+8\eps+14\eps^2)} < \frac{27}{35}.
+\]
+The proof by successive blocks allows each block to begin at an
+intermediate point, which need not lie on this ray.
+
+Figure~\ref{fig:time} shows the effect before the final update.
+The relative error stays substantial even at late indices on the
+longer runs. For these starts the initial absolute gap is
+$14\cdot4^{-k}$.
+
+\paragraph{Interpretation.}
+The long runs start arbitrarily close to the solution.
+On any set of starts with $r_0\ge r_*>0$, \eqref{eq:time} gives a
+common bound. With a fixed positive objective tolerance, the
+starting gap on the ray eventually falls below that tolerance.
+The example separates exact termination from approximation.
+It is also sensitive to perturbation. Adding
+$\tau(1,0,2)\cdot x$ with $\tau>0$ preserves the minimizer
+and gives each nonzero vertex a strictly positive linear score
+at zero. By continuity and \eqref{eq:classical} all runs then
+enter a neighborhood where the next choice must be zero.
+
+\section{A uniform bound in the plane}\label{sec:plane}
+
+In the plane the nonzero vertices have a linear order by direction
+as viewed from a vertex minimizer. Near the optimum the algorithm
+must follow this order, in one direction or the other. The argument
+applies to the full smooth convex class of Section~\ref{sec:intro}.
+
+Work in orthonormal coordinates on the affine hull, translate $c$ to
+zero, and subtract $f(0)$. A singleton is trivial. On an interval, at any
+nonoptimal point, the selected endpoint is the minimizing vertex
+and the next iterate reaches it. In dimension two use
+$[x,y]=x_1y_2-x_2y_1$. Choose $h$ as in \eqref{eq:expose}.
+
+\begin{theorem}[Planar vertex]\label{thm:smoothplane}
+Let $f$ be smooth and convex on a polygon with a unique minimizer at
+the vertex zero. There exists an integer $W$ such that every run
+has $h\cdot x_i<1$ for $i\ge W$. For every such $W$,
+\[
+ T\le W+|\A|.
+\]
+\end{theorem}
+
+\begin{proof}
+The part of $P$ where $h\cdot x\ge1$ is compact and omits zero.
+If nonempty it has a positive minimum gap, so \eqref{eq:classical}
+gives a uniform $W$. Otherwise take $W=0$.
+
+Consider a nonzero choice $u$ at $x=x_i$ with $W\le i<T$.
+The gradient $g_x=g(x)$ satisfies $g_x\cdot u\le0$ and
+$g_x\cdot x\ge f(x)-f(0)>0$. As $h\cdot x\ge0$, we obtain
+\begin{equation}\label{eq:orientation}
+ [g_x,h][x,u]=(g_x\cdot x)(h\cdot u)-(g_x\cdot u)(h\cdot x)>0.
+\end{equation}
+If the output is $y$, the step length $t$ is positive by descent
+and is less than one since $h\cdot y<1\le h\cdot u$.
+Also $y\ne0$ by extremality. Stationarity on the segment gives
+$g_y\cdot u=g_y\cdot y>0$. Consequently
+\[
+ [g_y,h][y,u]=(g_y\cdot y)(h\cdot u-h\cdot y)>0 .
+\]
+Since $[y,u]=(1-t)[x,u]$, the signs of $[g_x,h]$ and $[g_y,h]$
+agree. For the next nonzero choice $v$ we likewise have
+\begin{equation}\label{eq:det}
+ [g_y,h][u,v]=(g_y\cdot u)(h\cdot v)-(g_y\cdot v)(h\cdot u)>0 .
+\end{equation}
+Thus consecutive nonzero choices turn in a fixed direction.
+Indeed, their slopes $\sigma(u)=[h,u]/(h\cdot u)$ satisfy
+\[
+ \sigma(v)-\sigma(u)=\frac{\|h\|^2[u,v]}{(h\cdot u)(h\cdot v)} .
+\]
+The slopes are strictly ordered. At most $|\A|-1$ nonzero choices
+are possible before the choice of zero.
+\end{proof}
+
+\subsection{Explicit bounds for a quadratic}
+
+We keep the vertex at zero. For a positive-definite quadratic
+with quadratic part $x^\top Mx$, take an invertible $S$ such that
+$M=S^\top S$ and use coordinates $y=Sx$. The objective becomes
+\begin{equation}\label{eq:tilt}
+ f(y)=\|y\|^2+2b\cdot y,\qquad b\cdot y\ge0\quad(y\in P).
+\end{equation}
+The inequality follows from optimality at zero. An invertible
+affine map preserves the whole iteration. It preserves segment
+parameters and, by the chain rule, all differences of linear
+scores between vertices. All ties are therefore preserved.
+Use $P,\A$ for the transformed polygon and vertices, and choose
+a normalized exposing vector $h$ in these coordinates.
+
+\begin{theorem}\label{thm:plane}
+Let $0$ be an optimal vertex for \eqref{eq:tilt}. Take $h$ with
+$h\cdot a\ge1$ for all nonzero vertices, and put
+\begin{align*}
+ R&=\max_{a\in\A} f(a),\\
+ C&=\max\left(\{\|h\|^2\}\cup
+       \left\{\frac{\|a\|^2}{(b\cdot a)^2}:a\in\A,\ b\cdot a>0\right\}\right).
+\end{align*}
+For every integer $W>4RC$, all runs satisfy $T\le W+|\A|$.
+When $b\ne0$, one may replace this bound by $W+2$.
+\end{theorem}
+
+\begin{proof}
+The singleton case is immediate. Since the vertex chosen at $x$
+has $(x+b)\cdot u\le0$ by comparison with zero, a trial fraction
+$s\in[0,1]$ gives
+\[
+ f((1-s)x+su)
+ =(1-s)f(x)+s^2 f(u)+s(1-s)\big(2(x+b)\cdot u-\|x\|^2\big).
+\]
+Thus $f(x_{i+1})\le(1-s)f(x_i)+s^2R$. Convexity gives
+$f(x_0)\le R$, and $s=2/(i+2)$ gives
+$f(x_i)\le4R/(i+2)$ by induction. From index $W$ onward,
+$C f(x_i)<1$. At all such points $x$,
+\begin{equation}\label{eq:small}
+ 0\le h\cdot x<1,\qquad
+ b\cdot u=0\quad\text{for every selected vertex }u.
+\end{equation}
+The first assertion follows from $\|x\|^2\le f(x)$ and the choice
+of $h$. If $b\cdot u>0$, then
+$\|x\|\|u\|< b\cdot u$, which contradicts $(x+b)\cdot u\le0$.
+
+Theorem~\ref{thm:smoothplane} in the transformed coordinates gives $T\le W+|\A|$.
+If there were two consecutive nonzero choices $u,v$ at indices
+between $W$ and $T-1$,
+\eqref{eq:det} would make them linearly independent. By
+\eqref{eq:small}, $b$ is orthogonal to both, forcing $b=0$.
+Thus when $b\ne0$ at most one nonzero choice can precede
+the final choice of zero, counting from index $W$.
+\end{proof}
+
+The argument requires a single ordered list of directions. In the
+tetrahedron, the two alternating vertices and the start instead
+determine the plane \eqref{eq:plane}, which misses the optimum
+and varies with the start.
+
+\section{A finite horizon away from the vertices}\label{sec:other}
+
+By completing the square and making an invertible affine change of
+variables, any positive-definite quadratic on the affine span of a
+polytope takes the form $q(x)=\|x\|^2$ up to an additive constant.
+The invariance argument of Section~\ref{sec:plane} applies in every
+dimension. In this section $D$ and all inner products refer to these
+new coordinates. The minimum-norm point $c$ need not be the origin.
+
+\subsection{A finite list of penultimate points}
+
+Suppose $c\notin\A$. Write $b=\|c\|^2$ and collect the vertices
+attaining equality in the supporting inequality $c\cdot x\ge b$,
+\begin{equation}\label{eq:face}
+ F=\{u\in\A:c\cdot u=b\},\qquad
+ \mathcal B=\{(u,w)\in F^2:u\cdot w<b\}.
+\end{equation}
+If $c=0$ equality holds identically and $F=\A$. For any ordered pair in $\mathcal B$ put
+\begin{equation}\label{eq:pairvalues}
+ d_{uw}=b-u\cdot w,\qquad
+ \eta_{uw}=\frac{d_{uw}^2}{\|c-w\|^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:pairs}
+The set $\mathcal B$ is nonempty. In every run with
+$2\le T<\infty$, the last two chosen vertices
+$u=v_{T-2}$ and $w=v_{T-1}$ form a pair in $\mathcal B$. Moreover
+\begin{equation}\label{eq:candidate}
+ x_{T-1}=c+\frac{d_{uw}}{\|c-w\|^2}(c-w),\qquad
+ q(x_{T-1})-b=\eta_{uw},\qquad x_{T-1}\cdot w=u\cdot w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Optimality gives $c\cdot x\ge b$ throughout $P$. Write $c$ as a
+convex combination of vertices. All vertices with positive weights
+belong to $F$, by equality in the weighted mean. Draw two vertices
+independently with these weights. Their expected inner product is
+$b$. The diagonal occurs with positive probability and contributes
+values strictly larger than $b$, since $c$ is the unique minimizer
+and is not a vertex. Some pair therefore has inner product below $b$.
+
+Every update before the first hit has positive length by
+\eqref{eq:gap}. The last step is interior since $c$ is not a
+vertex. Write $y=x_{T-1}=c+s(c-w)$ with $s>0$. The supporting
+inequality must be tight at $w$ and $y$, since $c$ is a strict
+convex combination of them. The preceding update gives $y$ as
+a convex combination with positive weight on $u$, so $u\in F$ as
+well. Stationarity gives $\|y\|^2=y\cdot u$ on an interior
+update, and this equality still holds on a full update because
+$y=u$. Consequently
+\[
+ b+s^2\|c-w\|^2=\|y\|^2=y\cdot u=b+s(b-u\cdot w).
+\]
+Canceling $s$ yields $d_{uw}=s\|c-w\|^2>0$ and the first two
+identities in \eqref{eq:candidate}. The last follows from
+$y\cdot w=b-s\|c-w\|^2$.
+\end{proof}
+
+Thus at most $|F|(|F|-1)$ candidates need to be considered.
+The formula gives a necessary condition. No claim of reachability
+is made for the individual candidates.
+
+\begin{theorem}[Nonvertex horizon]\label{thm:horizon}
+Let $\eta=\min_{(u,w)\in\mathcal B}\eta_{uw}>0$.
+Every finite first time $T\ge2$ satisfies
+\begin{equation}\label{eq:horizon}
+ T+2\le\frac{4D^2}{\eta}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $E_i=q(x_i)-b$ the estimate \eqref{eq:trial} holds with $L=2$.
+The unit trial gives $E_1\le D^2$. Induction from $i=1$ with
+$s=2/(i+3)$ yields $E_i\le4D^2/(i+3)$ for $i\ge1$.
+By Lemma~\ref{lem:pairs}, $E_{T-1}\ge\eta$. Substitution proves
+\eqref{eq:horizon}.
+\end{proof}
+
+Hence $N=\max\{1,\floor{4D^2/\eta}-2\}$ is a common cutoff.
+For a given run, $x_N=c$ is equivalent to the existence of a hit
+on that run. Evaluating
+this cutoff can itself require solving the optimization problem to
+find $c$. Its purpose is to describe the exact dynamics, and in
+problems with a specified target the center may already be known.
+
+\subsection{Which starts can succeed?}
+
+\begin{proposition}[Local obstruction]\label{prop:local}
+Suppose $c\notin\A$. Every admissible run starting at a point
+with $q(x_0)-b\le\eta$ has $T\in\{0,1,\infty\}$.
+If $\dim\operatorname{aff} P\ge2$, every relative neighborhood of
+$c$ in $P$ contains a nonempty relatively open set from which
+no admissible run reaches $c$.
+\end{proposition}
+\begin{proof}
+A run with $2\le T<\infty$ would have
+$q(x_0)-b>q(x_{T-1})-b\ge\eta$ by strict decrease and
+Lemma~\ref{lem:pairs}. For $T=1$ the starting point lies on a ray
+$c+s(c-v)$ with $s>0$ and $v\in\A$. In affine dimension at least
+two these finitely many lines cannot fill any relative neighborhood
+of $c$ in $P$. Indeed, choose two feasible points with independent
+displacements from $c$. Each line through $c$ meets their joining
+segment in at most one point. A point avoiding all the lines can
+be moved toward $c$ until it belongs to the open sublevel
+$q(x)-b<\eta$, still avoiding the lines. Their union is closed,
+so an open neighborhood of the new point in $P$ has the same
+property.
+\end{proof}
+
+The same start can yield two different outcomes. In the triangle
+with vertices $(-1,0)$, $(1,0)$ and $(1,1)$ we have $c=0$ and
+$\eta=1/2$.
+At $x_0=(-1/2,0)$ the two right vertices tie for minimum score.
+Choosing $(1,0)$ reaches the origin with fraction $1/3$.
+Choosing $(1,1)$ gives fraction $3/13$ and output $(-2/13,3/13)$.
+Every vertex has squared norm at least one, so no subsequent
+step is full. The second coordinate stays strictly positive
+forever. Thus both $T=1$ and $T=\infty$ occur at this start.
+
+Consider the triangle with vertices $(-1,0),(1,0),(0,1)$ and
+$c=0$, a simple case of the phenomenon in \cite[\S5]{Gilbert}.
+Every nonzero start on the horizontal edge reaches zero in one
+step. Every point above that edge stays strictly above it, since
+a full step to a vertex of norm one cannot decrease squared norm.
+Thus the finite horizon is one, although an open set of starts
+never hits.
+
+Conversely, a full step can make a two-dimensional region successful
+at a nonvertex optimum. Take
+\[
+ P=\conv\{(-1,1),(1,1),(0,3)\},\qquad c=(0,1).
+\]
+At $x=(1/8,5/2)$ the unique minimizing vertex $u=(-1,1)$ has
+$x\cdot u=19/8>\|u\|^2$. The exact line search takes the full
+step to $u$, and then reaches $c$ at the midpoint of the bottom
+edge. More generally, for $x=(X,Y)$ in this triangle the smaller
+bottom score is $Y-|X|$. A full step to the corresponding endpoint
+occurs exactly when $Y-|X|\ge2$, by the derivative at that endpoint.
+Every point of the shaded region in Figure~\ref{fig:triangles}
+therefore has first time two, including both choices on $X=0$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{figs/layers.pdf}
+\caption{Squared norm on two triangles. On the left, all finite
+first times are zero or one. On the right a full step sends every
+point of the shaded region to a bottom vertex. The next step
+reaches the midpoint. The arrows show the run from $(1/8,5/2)$.}
+\label{fig:triangles}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $c$ is a vertex, Lemma~\ref{lem:sep} gives pointwise termination.
+If the affine dimension is at most one, exact line search reaches
+$c$ in at most one step. Indeed, from a nonoptimal point of an
+interval the derivative points away from the minimizer, so the
+chosen segment contains it. Proposition~\ref{prop:local} excludes
+pointwise termination in all other cases.
+Theorem~\ref{thm:horizon} supplies the nonvertex bound, and
+Theorem~\ref{thm:smoothplane} supplies the planar vertex bound.
+Theorem~\ref{thm:tetra} proves failure in dimension three.
+\end{proof}
+
+\section{A linear bound from the last score}\label{sec:sphere}
+
+The pair gap in \eqref{eq:pairvalues} involves a squared inner-product
+deficit. We give a second estimate that depends linearly on the
+reciprocal deficit after the last full step. Continue to assume
+$c\notin\A$ and put
+\begin{equation}\label{eq:delta}
+ r=\max_{u\in\A}\|u\|^2,\quad V=r-b,\quad
+ \delta=\min_{(u,w)\in\mathcal B} d_{uw},\quad
+ \nu=\min_{u\in\A}(\|u\|^2-b).
+\end{equation}
+We have $\nu>0$ by uniqueness. Also $0<\delta\le V$, since
+$b\le\|(u+w)/2\|^2\le(r+u\cdot w)/2$ for every pair in
+$\mathcal B$. Both minima are independent of the run.
+
+\begin{theorem}[Interior suffix]\label{thm:suffix}
+Consider a run with $2\le T<\infty$. Let $m$ be an integer with $0\le m\le T$. Suppose all steps with
+$m\le i<T$ are interior. Then
+\begin{equation}\label{eq:suffix}
+ (T-m)\delta\le V.
+\end{equation}
+For arbitrary vertex lengths one may always use
+\begin{equation}\label{eq:offset}
+ m=\min\left\{T,\ \max\{0,\floor{4D^2/\nu}-3\}\right\}.
+\end{equation}
+In particular both \eqref{eq:horizon} and \eqref{eq:suffix} apply
+to the same run.
+\end{theorem}
+
+\begin{proof}
+Suppose $m<T$. Write $p_j=x_j\cdot v_j$ and $d=p_{T-1}$.
+By Lemma~\ref{lem:pairs} we have $b-d\ge\delta$.
+On the interior suffix, the supporting equality at $c$ propagates
+backwards through strict convex combinations, so
+$c\cdot x_j=c\cdot v_j=b$ for $m\le j<T$.
+
+Choose $i$ maximizing $p_j$ on $m\le j<T$. For $i\le j\le T$
+put $D_j=x_i\cdot x_j-\|x_j\|^2$. Orthogonality gives
+$\|x_{j+1}\|^2=x_j\cdot x_{j+1}$ on the suffix, hence
+\begin{equation}\label{eq:D}
+ D_{j+1}=(1-t_j)D_j+t_j(x_i\cdot v_j-p_j).
+\end{equation}
+The last parenthesis is at least $p_i-p_j\ge0$.
+Since $D_i=D_T=0$ and $0<t_j<1$, each parenthesis vanishes.
+In particular $p_i=d$. Thus the final score is a maximum over
+the suffix, even though no monotonicity of the scores was assumed.
+
+Put $A_j=\|x_j\|^2-d$ and $B_j=\|v_j\|^2-d$, both positive.
+For $m\le j<T$ and every $\alpha\in[0,1]$, the trial point and
+$p_j\le d$ give
+\begin{equation}\label{eq:shifted}
+ A_{j+1}\le(1-\alpha)^2 A_j+\alpha^2 B_j .
+\end{equation}
+The right side is minimized at $\alpha=A_j/(A_j+B_j)$. Hence
+$1/A_{j+1}\ge1/A_j+1/B_j$. Summing yields the weighted bound
+\begin{equation}\label{eq:weighted}
+ \frac1{b-d}\ge\frac1{\|x_m\|^2-d}
+     +\sum_{j=m}^{T-1}\frac1{\|v_j\|^2-d}
+ \ge\frac{T-m+1}{r-d}.
+\end{equation}
+This gives $(T-m)(b-d)\le V$ and proves \eqref{eq:suffix}.
+
+It remains to justify \eqref{eq:offset}. A full step at $i<T$
+would give $E_{i+1}\ge\nu$. The estimate in the proof of
+Theorem~\ref{thm:horizon} gives $E_{i+1}\le4D^2/(i+4)$.
+For $i\ge\max\{0,\floor{4D^2/\nu}-3\}$ this is strictly less
+than $\nu$. Every remaining pre-hit step is interior.
+When $m=T$ the assertion is automatic.
+\end{proof}
+
+The weighted estimate \eqref{eq:weighted} uses the actual suffix
+of a particular run. Eliminating these data via
+\eqref{eq:suffix} and \eqref{eq:offset} gives a second common
+cutoff, computable from the transformed vertices and $c$.
+Since $\delta\le V$, it covers $T=0,1$ as well. It is
+\[
+ N_2=\max\{0,\floor{4D^2/\nu}-3\}+\floor{V/\delta}.
+\]
+
+\begin{example}[The offset can be necessary]\label{ex:full}
+Take the triangle with vertices
+$u=(-1,4)$, $w=(3/2,4)$ and $z=(0,13/3)$.
+The minimizer $c=(0,4)$ lies on its bottom edge. The point
+$x_0=(1/16,43/10)$ has barycentric weights $7/200,13/200,9/10$.
+The first choice is uniquely $u$ and
+$x_0\cdot u=1371/80>\|u\|^2=17$, so the first step is full.
+From $u$ the algorithm chooses $w$ and reaches $c$ with fraction
+$2/5$. Here $\delta=3/2$ and $V=25/9$. Thus $T\delta=3>V$
+whereas $(T-1)\delta\le V$.
+\end{example}
+
+\paragraph{How the estimates compare.}
+If every vertex is tight, then $x\cdot c=b$ for every feasible
+$x$. The chosen vertex $v$ satisfies $x\cdot v\le b<\|v\|^2$.
+The derivative at the vertex endpoint of the segment is positive,
+which excludes a full step before the hit. Thus $m=0$ works even
+when the vertex lengths differ.
+
+For example take the triangle with vertices $(1,0),(0,1)$ and
+$(-1,-a)$ for $0<a<1$. The origin is interior, so all vertices are
+tight. Direct calculation gives
+\[
+ D^2=4+a^2,\qquad V=1+a^2,\qquad
+ \delta=a,\qquad \eta=\frac{a^2}{1+a^2}.
+\]
+At $a=1/64$, the integer cutoff from \eqref{eq:horizon} is
+$65\,554$, while \eqref{eq:suffix} gives $64$. This compares
+the two guarantees, without asserting attainment of either one
+on this triangle.
+
+\begin{corollary}[Equal norms and equality]\label{thm:sphere}
+Suppose all vertices have squared norm $r$ and at least two are
+distinct. Every finite first time satisfies
+\begin{equation}\label{eq:linear}
+ T\delta\le V .
+\end{equation}
+For $T\ge2$, equality requires $x_0,v_0,\ldots,v_{T-1}$ to be
+the vertices of a regular simplex with barycenter $c$.
+The constant is attained for every positive integer $T$.
+\end{corollary}
+\begin{proof}
+A midpoint of two distinct vertices has squared norm less than $r$,
+so $c$ is not a vertex. Every feasible point has squared norm at
+most $r$, and each pre-hit step strictly decreases the objective.
+A full step is therefore impossible. Take $m=0$ in
+Theorem~\ref{thm:suffix}. For $T\le1$ use $\delta\le V$.
+
+Now suppose $T\ge2$ and $T\delta=V$. We must have $b-d=\delta$,
+and both inequalities in \eqref{eq:weighted} are equalities.
+It follows that $\|x_0\|^2=r$, so strict convexity makes $x_0$
+a vertex. Also $1/A_j=(j+1)/(r-d)$, and equality is necessary in
+every trial bound \eqref{eq:shifted} at its minimizing fraction.
+That fraction lies strictly between zero and one. Consequently
+$p_j=d$ and uniqueness of the segment minimum gives $t_j=1/(j+2)$.
+Every $i<T$ now maximizes the score, so \eqref{eq:D} gives
+$x_i\cdot v_j=d$ for all $i\le j<T$. For $i<j$, expanding
+$x_{i+1}\cdot v_j$ gives $v_i\cdot v_j=d$.
+All pairwise squared distances in the list $x_0,v_0,\ldots,v_{T-1}$
+are $2(r-d)>0$. This is a regular simplex. The step fractions
+give $c=(x_0+\sum_{j<T}v_j)/(T+1)$.
+
+For attainment take the standard coordinate vectors in $\R^{T+1}$
+and start at a vertex. Each choice adds an unused vector, and the
+next iterate is the average of the vectors seen so far
+\cite[Example~2.7]{Braun}. Thus $b=\delta=1/(T+1)$, $r=1$ and
+the first visit to the barycenter is at time $T$.
+\end{proof}
+
+\begin{corollary}[Geometry of the starts]\label{cor:segments}
+Under the equal-norm hypothesis of Corollary~\ref{thm:sphere},
+with a fixed priority order at ties, the set of successful starts
+is the union of $\{c\}$ and finitely many intervals on lines.
+The conclusion also holds for the set of starts admitting at least
+one successful choice sequence. Endpoints may be included or
+excluded and singleton intervals are allowed.
+\end{corollary}
+\begin{proof}
+Consider only positive first times. There are finitely many vertex
+histories up to the first hit by \eqref{eq:linear}. Fix one and
+work backwards from $c$.
+For a specified step with output $y$ and chosen vertex $v$,
+the input lies on $y+s(y-v)$, $s>0$. When the input is itself
+the output of the preceding step toward $u$, it must also satisfy
+$\|x\|^2=u\cdot x$. The ray has nonzero direction by interiority,
+so this gives at most two candidates. Retain only feasible suffixes.
+At each reconstructed point check the oracle comparisons, the
+segment minimum, and nonarrival before the last step. In particular
+discard any interior step whose output equals its chosen vertex.
+This leaves finitely many possible first outputs.
+
+At the initial step only a ray remains. Discard it if the output
+fails stationarity with the first atom. Otherwise the prescribed
+output is the unique segment minimum at every positive parameter.
+Feasibility and the linear oracle comparisons cut out an interval.
+These comparisons are weak when the chosen atom is merely required
+to minimize. Under a priority order they are strict against earlier
+atoms. All retained steps strictly decrease the objective, so the
+resulting hit is a first hit.
+\end{proof}
+
+In affine dimension at least two the entire set of potentially
+successful starts therefore has relative Lebesgue measure zero.
+This one-dimensional description relies on the absence of full
+steps. The shaded region in Figure~\ref{fig:triangles}(b) shows why
+a finite horizon alone cannot imply the same conclusion.
+
+\clearpage
+\section{Strict convexity does not suffice for the rate}\label{sec:flat}
+
+The argument in Lemma~\ref{lem:sep} requires only uniqueness and
+smooth convexity. The stronger curvature in Lemma~\ref{lem:drop}
+has a real effect on the time to termination.
+
+\begin{theorem}[A quartic objective]\label{thm:slow}
+On the tetrahedron
+\[
+ P_4=\conv\{0,(1,1,0),(-1,1,0),(0,-1,1)\}
+\]
+consider
+\begin{equation}\label{eq:quartic}
+ f(X,Y,Z)=\frac{X^2}{2}+\frac{Y^4+Z^4}{4}.
+\end{equation}
+It is strictly convex, has a $3$-Lipschitz Euclidean gradient on
+$P_4$ and has a unique minimum at zero. Every run hits zero.
+For $0<\eps\le1/10$ and $x_0=(\eps^3,-\eps,2\eps)$,
+every run satisfies
+\begin{equation}\label{eq:slow}
+ T>\frac{1}{60\eps^2},\qquad
+ f(x_i)\ge\frac{\eps^4}{64}
+ \quad\text{for all integers }0\le i\le\frac{1}{60\eps^2}.
+\end{equation}
+In particular \eqref{eq:order} fails for this fixed problem,
+and for every $i\ge1$ the worst absolute error over starts and
+tie choices is at least $1/(640000i^2)$.
+\end{theorem}
+\begin{proof}
+Strict convexity follows coordinatewise. The Hessian is diagonal
+with entries $1,3Y^2,3Z^2$ and $|Y|,|Z|\le1$ on $P_4$.
+Along the segment from zero to $(0,-1,1)$ the objective is
+$t^4/2$, so no positive strong convexity constant is possible.
+The origin is an extreme point, since $(0,1,2)$ has inner product
+one with each other vertex. Pointwise termination follows from
+Lemma~\ref{lem:sep}.
+
+The initial weights at $(1,1,0),(-1,1,0),(0,-1,1)$ are
+$(\eps+\eps^3)/2,(\eps-\eps^3)/2,2\eps$, with remaining weight
+$1-3\eps$ at zero. On the entire run,
+\[
+ f(x_i)\le f(x_0)\le5\eps^4,\qquad
+ |Y_i|\le20^{1/4}\eps .
+\]
+While $Y<0$, the gradient $(X,Y^3,Z^3)$ has negative minimum
+score $-|X|+Y^3$. It is attained at $(\sigma,1,0)$ with
+$\sigma X=-|X|$. The other possible scores at the origin and
+$(0,-1,1)$ are zero and $-Y^3+Z^3>0$, since $Z\ge0$.
+
+Let $(X',Y',Z')$ be the output of such an update. The step is
+interior by strict descent and the initial sublevel bound.
+Stationarity therefore gives
+\[
+ \sigma X'+(Y')^3=(X')^2+(Y')^4+(Z')^4\le20\eps^4.
+\]
+It follows that
+$|X'|\le20\eps^4+20^{3/4}\eps^3\le12\eps^3$.
+The bound $|X|\le12\eps^3$ holds initially as well. Since
+$|\sigma-X|\ge1$, the fraction $t$ and the second-coordinate
+increment satisfy
+\[
+ t=\frac{|X'-X|}{|\sigma-X|}\le24\eps^3,\qquad
+ Y'-Y=t(1-Y)\le30\eps^3 .
+\]
+Induction yields $Y_i\le-\eps+30i\eps^3\le-\eps/2$ for the whole
+range in \eqref{eq:slow}. This proves both inequalities and keeps
+the sign assumption valid at each induction step.
+
+Here $\|x_0\|=\eps\sqrt{5+\eps^4}$, so the bound on $T$ rules
+out logarithmic growth in $1/\|x_0\|$. For any fixed $i\ge1$
+choose $\eps=1/(10\sqrt i)$. Then $i\le1/(60\eps^2)$ and the
+claimed lower bound on the absolute error follows. It excludes
+every uniform geometric upper bound on these errors.
+\end{proof}
+
+The starting point used for the last lower bound depends on $i$.
+Each individual trajectory eventually has zero error. The lower
+bound measures a supremum over initializations at each time.
+
+\section{Formalization and numerical checks}\label{sec:lean}
+
+\subsection{Statement boundaries}
+
+The accompanying Lean development uses Lean~4.32.0-rc1 and
+mathlib. Its main run predicate specifies the initial point in the
+hull, the selected vertex and comparison with every other vertex,
+a fraction in $[0,1]$, the update identity and comparison with
+every point of the segment. Existence of runs is proved separately.
+For a polytope given by redundant generators, the quadratic
+dichotomy uses the actual extreme points of its convex hull and
+the Fr\'echet derivative. Table~\ref{tab:lean} lists entry points.
+The symbols in the right column are given relative to their
+module's working namespace where appropriate.
+
+\begin{table}[!htb]
+\centering
+\caption{Selected theorem interfaces in the accompanying development.}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & File and declaration\\
+\midrule
+Smooth vertex termination & \coderef{Analysis}, \coderef{polytope\_finite}\\
+Existence of a normal & \coderef{Explicit}, \coderef{exists\_exposing\_normal}\\
+Diameter and prescribed normal in \eqref{eq:time} &
+ \coderef{Explicit}, \coderef{prescribed\_bound}\\
+Contraction in \eqref{eq:contraction} &
+ \coderef{Vertex}, \coderef{Exposes.contract}\\
+Absolute error in \eqref{eq:abs} &
+ \coderef{Vertex}, \coderef{geometric\_error}\\
+Relative error and fixed blocks &
+ \coderef{Relative}, \coderef{block\_reduction\_iff}, \coderef{nearly\_unchanged}\\
+Pointwise classification &
+ \coderef{LocalRays}, \coderef{pointwise\_iff}, \coderef{near\_failure}\\
+Two cases for the squared norm &
+ \coderef{Nonvertex}, \coderef{polytope\_dichotomy}\\
+Pair gap and \eqref{eq:horizon} &
+ \coderef{Pairs}, \coderef{penultimate\_pair}, \coderef{face\_horizon}\\
+Interior suffix and equal norms &
+ \coderef{Pairs}, \coderef{two\_horizons}, \coderef{tight\_linear}\\
+Arbitrary choices in \eqref{eq:five} &
+ \coderef{Witness}, \coderef{precise\_time}\\
+Unique choices at reciprocal starts &
+ \coderef{Tetra}, \coderef{reciprocal}\\
+No common cutoff &
+ \coderef{Witness}, \coderef{pointwise\_not\_uniform}\\
+Absolute versus relative error &
+ \coderef{Witness}, \coderef{absolute\_not\_relative}\\
+Smooth planar vertex &
+ \coderef{PlanarOrder}, \coderef{Smooth.uniform\_hitting}\\
+Planar quadratic &
+ \coderef{Plane}, \coderef{Quadratic.uniform\_hitting}\\
+Tetrahedron supremum &
+ \coderef{BlockRates}, \coderef{relative\_supremum}\\
+Quartic example &
+ \coderef{Slow}, \coderef{slow\_family}, \coderef{no\_absolute\_geometric}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The general upper bound is proved first under the two inequalities
+\eqref{eq:models}. A second module derives them from strong
+convexity and a Lipschitz derivative relative to the hull.
+The declaration \coderef{prescribed\_bound} takes the actual metric
+diameter and the norm of the specified separating functional.
+Existence of a suitable functional follows by separation for a
+finite hull. The Euclidean formula $H=1/d_c$ used in the
+introduction is the projection argument in Section~\ref{sec:vertex}.
+
+For the general nonvertex result we formalize squared norm in inner
+product coordinates. The affine reduction from an arbitrary
+positive-definite matrix in higher dimension is a paper argument.
+Collinearity is expressed by proportional displacements from $c$.
+For Proposition~\ref{prop:local} the code uses the open sublevel
+$q(x_0)-b<\eta$ and produces arbitrarily close starts at which
+all choices fail. Strict descent gives the closed endpoint in the
+paper, and removing finitely many closed lines gives the relatively
+open sets.
+The quadratic planar theorem includes its change of coordinates.
+The general smooth version is checked in the plane with the
+minimizing vertex at zero.
+The examples on real triples use the maximum norm for the ambient
+normed-space interface. The tetrahedron objective itself is the
+sum of squares. In the maximum norm, \eqref{eq:models} holds
+for this objective with $\mu=2$ and $L=6$. For the quartic the
+code verifies the Euclidean gradient estimate separately.
+The pair and suffix estimates in Sections~\ref{sec:other}
+and~\ref{sec:sphere} are formalized in \coderef{Pairs.lean}.
+The formal pair lemma records the gap and final score.
+The code proves \eqref{eq:suffix} by taking a trial fraction
+$1/(j-m+2)$ and using $B_j\le r-d$ in \eqref{eq:shifted}.
+The stronger weighted estimate \eqref{eq:weighted} is proved here.
+The first formula in \eqref{eq:candidate} follows by substituting
+the positive ray parameter. The all-tight observation for unequal
+lengths, the triangle comparisons, rigidity at equality, the simplex
+illustration and the interval description in
+Corollary~\ref{cor:segments} are paper arguments in this version.
+
+The checks replay the transitive dependencies of the selected
+theorems in an empty Lean kernel environment. The only axioms
+encountered were \coderef{propext}, \coderef{Classical.choice}
+and \coderef{Quot.sound}. These checks establish the formal
+statements. The correspondence with the mathematical definitions
+requires separate inspection. The offline checks compare the
+files with the stored results and recompute the finite examples.
+Only a fresh proof check rebuilds the Lean modules and repeats the
+kernel replay. The distribution includes commands for both.
+
+\subsection{Computing an exact first time}
+
+The integers in Table~\ref{tab:numerical} come from direct comparisons
+of the four vertex scores. They are independent of the logarithmic
+formulas. For $\eps=2^{-k}$ the program encloses each arithmetic
+operation by outward rounding on a grid of spacing $2^{-(5k+128)}$.
+At every decision, including selection of zero at the final step,
+the chosen score's upper bound must be strictly below each other
+score's lower bound. Once zero has been certified as the selected
+vertex, the exact segment minimizer is zero. The test uses no
+tolerance on the objective.
+
+\begin{table}[!htb]
+\centering
+\caption{First exact times on \eqref{eq:poly} for selected dyadic starts.}
+\label{tab:numerical}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$k$ &4&8&16&32&64&128&256&512&1024\\
+\midrule
+$T$ &6&11&22&43&87&174&347&695&1389\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 42 exponents were $k=4,\ldots,32$ and
+\[
+ 40,\ 64,\ 80,\ 96,\ 128,\ 160,\ 192,\ 224,\ 256,\ 384,\ 512,\ 768,\ 1024.
+\]
+All passed the interval test. For $k=4,\ldots,9$ we also computed
+each iterate as an exact fraction. Integer powers suffice to
+check the two logarithmic bounds.
+The graph of relative errors in Figure~\ref{fig:time}
+uses the same enclosures, rounded only for display. These finite
+checks illustrate the analysis. The proof for every $k\ge4$ is
+independent of the choice of grid.
+
+\paragraph{Related manuscript.}
+The author's companion paper \emph{Algebraic degrees and exact hitting
+times of Frank--Wolfe on rectangles} asks which starting points
+realize a given time under a restriction on field degree.
+Here we fix the polytope and objective and quantify over all starts.
+Our proofs do not use the arithmetic classification.
+
+\clearpage
+\section*{Research process and use of AI}
+Anton Standrik directed the investigation and chose to pursue exact
+hitting times, the distinction between pointwise and uniform
+termination, and formal verification.
+OpenAI Codex developed the mathematical arguments, wrote and tested
+the Lean and Python code, searched the literature, and prepared
+the manuscript and figures.
+In three rounds of private review through OpenResearch,
+GPT-6.3 Astra read the paper before examining the accompanying files
+in each round. Its suggestions included the pointwise classification,
+the smooth planar extension, the connection with relative convergence,
+the weighted bound, Example~\ref{ex:full} and the tied choices
+in Section~\ref{sec:other}. Codex developed the revised arguments
+and ran the formal checks locally. The manuscript has not undergone
+external human peer review.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{Braun}
+G.~Braun, A.~Carderera, C.~W.~Combettes, H.~Hassani, A.~Karbasi,
+A.~Mokhtari and S.~Pokutta,
+\emph{Conditional Gradient Methods}, version 5 (2025).
+\arx{2211.14103v5}.
+
+\bibitem{Deza}
+A.~Deza, D.~Mart\'inez-Rubio, J.~F.~Pe\~na and E.~Wirth,
+Facial distance and diameter, preprint (2026).
+\arx{2609.32440v1}.
+
+\bibitem{FW}
+M.~Frank and P.~Wolfe, An algorithm for quadratic programming,
+\emph{Naval Res. Logist. Quart.} \textbf{3} (1956), 95--110.
+\doi{10.1002/nav.3800030109}.
+
+\bibitem{Garber}
+D.~Garber,
+\href{https://proceedings.neurips.cc/paper/2020/file/da9e6a4a4aeca98588e4dd77ceb37695-Paper.pdf}{Revisiting
+Frank--Wolfe for polytopes: Strict complementarity and sparsity},
+\emph{Advances in Neural Information Processing Systems}
+\textbf{33} (2020).
+
+\bibitem{Gilbert}
+E.~G.~Gilbert, An iterative procedure for computing the minimum of
+a quadratic form on a convex set,
+\emph{J. SIAM Control} \textbf{4} (1966), 61--80.
+\doi{10.1137/0304007}.
+
+\bibitem{Jaggi}
+M.~Jaggi,
+\href{https://proceedings.mlr.press/v28/jaggi13.html}{Revisiting
+Frank--Wolfe: Projection-free sparse convex optimization},
+\emph{Proceedings of the 30th International Conference on Machine
+Learning}, PMLR \textbf{28} (2013), 427--435.
+
+\bibitem{Li}
+H.~Li, L.~Condat and P.~Richt\'arik,
+From Frank--Wolfe to projected-vertex descent, preprint (2026).
+\arx{2612.20602v1}.
+
+\bibitem{Pokutta}
+S.~Pokutta, Frank--Wolfe beyond $1/t$ convergence, version 3 (2026).
+\arx{2604.28006v3}.
+
+\end{thebibliography}
+\end{document}

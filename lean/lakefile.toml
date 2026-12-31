@@ -1,0 +1,29 @@
+name = "exact_termination"
+defaultTargets = ["ExactTermination"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "a592298ec0fdbd7c1d2f1e14915b44441039fbfd"
+
+[[lean_lib]]
+name = "ExactTermination"
+roots = [
+  "Analysis",
+  "ExactTime",
+  "Nonvertex",
+  "Plane",
+  "Slow",
+  "Tetra",
+  "Vertex",
+  "Witness",
+  "Explicit",
+  "Pairs",
+  "LocalRays",
+  "PlanarOrder",
+  "Relative",
+  "BlockRates",
+  "ExactTermination",
+]
+leanOptions = {autoImplicit = false, warningAsError = true}

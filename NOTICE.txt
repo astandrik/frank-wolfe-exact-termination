@@ -1,0 +1,34 @@
+Lean proofs and examples for exact termination of Frank–Wolfe on polytopes
+Software version 1.0.0
+Anton Standrik | https://orcid.org/0009-0004-3091-4951
+Companion to "Exact termination of Frank–Wolfe on polytopes", preprint v1
+
+The following terms apply by component, to the extent that the author
+has rights to grant. They do not impose restrictions on mathematical
+facts or other material outside the scope of those rights.
+
+MIT License
+The original software includes Lean and Python sources, shell scripts,
+tests, plotting code, build files, machine-readable checks and the
+software citation file. See LICENSE. Keep the copyright and permission
+notice in copies or substantial portions of the software.
+https://opensource.org/license/mit
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+The original manuscript, including exact-termination.tex and its PDF,
+explanatory prose, original illustrations and the original selection
+and presentation of tables, examples and numerical data are available
+under CC BY 4.0. Credit Anton Standrik, identify the work, link to the
+license and indicate changes. See LICENSES/CC-BY-4.0.txt.
+https://creativecommons.org/licenses/by/4.0/
+
+Third parties
+The toolchain, imported libraries, typefaces, cited publications and
+third-party output retain their own terms. External library source,
+build caches and standalone font files are not bundled. The figures
+use embedded subsets of PT Sans by ParaType under SIL OFL 1.1.
+The pinned source and font hashes are in REPRODUCE.md.
+https://github.com/google/fonts/blob/8b3f056a2e9e6099dbc5d2dbb6c8209662178525/ofl/ptsans/OFL.txt
+
+The author's and AI systems' contributions are described in AI.md
+and in the manuscript. The formal scope is described in FORMAL.md.

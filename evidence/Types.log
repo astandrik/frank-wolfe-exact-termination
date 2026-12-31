@@ -1,0 +1,672 @@
+@FW.exposes_of_extreme : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E}
+  {D : ℝ}, A.Finite → c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) → 0 < D → ∃ h H, FW.Exposes A c h D H
+@FW.Problem.energy_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D → FW.Run A f g x v t → ∀ {i : ℕ}, 1 ≤ i → f (x i) - f c ≤ 2 * (L * D ^ 2) / (↑i + 2)
+@FW.finite_hit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      FW.Run A f g x v t →
+        IsCompact ((convexHull ℝ) A) →
+          ContinuousOn f ((convexHull ℝ) A) → (∀ z ∈ (convexHull ℝ) A, f z = f c → z = c) → ∃ T, FW.FirstHit x c T
+@FW.strong_finite_hit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D → FW.Exposes A c h D H → FW.Run A f g x v t → 0 < μ → ∃ T, FW.FirstHit x c T
+@FW.Exposes.distance_before : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      FW.Run A f g x v t →
+        (∀ z ∈ (convexHull ℝ) A, f z = f c → z = c) → ∀ {i : ℕ}, (∀ j ≤ i, x j ≠ c) → ‖x 0 - c‖ / (D * H) ≤ ‖x i - c‖
+@FW.Exposes.interval : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      FW.Run A f g x v t →
+        ∀ {i k : ℕ},
+          i ≤ k →
+            H * ‖x i - c‖ ≤ 1 / 2 →
+              (∀ (j : ℕ), i ≤ j → j < k → v j ≠ c) → 0 ≤ (g (x i)) (x k - x i) + 2 * FW.gap g x v i * h (x k - x i)
+@FW.Exposes.contract : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      FW.Run A f g x v t →
+        0 < μ →
+          ∀ {i k : ℕ},
+            ⌈16 * FW.condition μ L D H⌉₊ ≤ i →
+              i ≤ k →
+                (∀ j ≤ k, x j ≠ c) →
+                  f (x (i + 1)) - f (x k) ≤ (1 - 1 / (4 * FW.condition μ L D H)) * (f (x i) - f (x k))
+@FW.Exposes.prefix_power : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      FW.Run A f g x v t →
+        0 < μ →
+          ∀ {n : ℕ},
+            (∀ j ≤ ⌈16 * FW.condition μ L D H⌉₊ + n + 1, x j ≠ c) →
+              (FW.condition μ L D H ^ 2 * (D / ‖x 0 - c‖) ^ 4)⁻¹ ≤ (1 - 1 / (4 * FW.condition μ L D H)) ^ n
+@FW.logarithmic_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      FW.Run A f g x v t → 0 < μ → x 0 ≠ c → ∀ {T : ℕ}, FW.FirstHit x c T → ↑T ≤ FW.timeBound μ L D H ‖x 0 - c‖
+@FW.logarithmic_hit : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      FW.Run A f g x v t → 0 < μ → x 0 ≠ c → ∃ T, FW.FirstHit x c T ∧ ↑T ≤ FW.timeBound μ L D H ‖x 0 - c‖
+@FW.absolute_geometric : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      0 < μ →
+        ∀ {M : ℝ},
+          0 ≤ M →
+            (∀ (z : E), |(g c) z| ≤ M * ‖z‖) →
+              ∃ C q,
+                0 < C ∧
+                  0 < q ∧ q < 1 ∧ ∀ (x v : ℕ → E) (t : ℕ → ℝ), FW.Run A f g x v t → ∀ (i : ℕ), f (x i) - f c ≤ C * q ^ i
+@FW.smooth_upper : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {P : Set E} {f : E → ℝ}
+  {g : E → E →L[ℝ] ℝ} {L : ℝ},
+  Convex ℝ P →
+    (∀ x ∈ P, HasFDerivWithinAt f (g x) P x) →
+      (∀ x ∈ P, ∀ y ∈ P, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+        ∀ {x y : E}, x ∈ P → y ∈ P → f y ≤ f x + (g x) (y - x) + L / 2 * ‖y - x‖ ^ 2
+@FW.strong_lower : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {P : Set E} {f : E → ℝ}
+  {g : E → E →L[ℝ] ℝ} {μ L : ℝ},
+  StrongConvexOn P μ f →
+    0 ≤ μ →
+      0 < L →
+        (∀ x ∈ P, HasFDerivWithinAt f (g x) P x) →
+          (∀ x ∈ P, ∀ y ∈ P, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+            ∀ {x y : E}, x ∈ P → y ∈ P → f x + (g x) (y - x) + μ / 2 * ‖y - x‖ ^ 2 ≤ f y
+@FW.exists_run : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {G : E → E →ₗ[ℝ] ℝ},
+  A.Finite → ContinuousOn f ((convexHull ℝ) A) → ∀ {a : E}, a ∈ (convexHull ℝ) A → ∃ x v t, FW.Run A f G x v t ∧ x 0 = a
+@FW.problem_of_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E}
+  {f : E → ℝ} {g : E → E →L[ℝ] ℝ} {μ L D : ℝ},
+  c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) →
+    IsMinOn f ((convexHull ℝ) A) c →
+      (∀ x ∈ (convexHull ℝ) A, HasFDerivWithinAt f (g x) ((convexHull ℝ) A) x) →
+        (∀ x ∈ (convexHull ℝ) A, ∀ y ∈ (convexHull ℝ) A, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+          StrongConvexOn ((convexHull ℝ) A) μ f →
+            0 ≤ μ →
+              μ ≤ L →
+                0 < L →
+                  0 < D →
+                    (∀ x ∈ (convexHull ℝ) A, ∀ y ∈ (convexHull ℝ) A, ‖y - x‖ ≤ D) →
+                      FW.Problem A f (fun x => ↑(g x)) c μ L D
+@FW.polytope_finite : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E}
+  {f : E → ℝ} {g : E → E →L[ℝ] ℝ} {L : ℝ},
+  A.Finite →
+    c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) →
+      IsMinOn f ((convexHull ℝ) A) c →
+        (∀ z ∈ (convexHull ℝ) A, f z = f c → z = c) →
+          (∀ x ∈ (convexHull ℝ) A, HasFDerivWithinAt f (g x) ((convexHull ℝ) A) x) →
+            (∀ x ∈ (convexHull ℝ) A, ∀ y ∈ (convexHull ℝ) A, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+              0 < L →
+                ConvexOn ℝ ((convexHull ℝ) A) f →
+                  ∀ {x v : ℕ → E} {t : ℕ → ℝ}, FW.Run A f (fun z => ↑(g z)) x v t → ∃ T, FW.FirstHit x c T
+@FW.polytope_logarithmic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E}
+  {f : E → ℝ} {g : E → E →L[ℝ] ℝ} {μ L : ℝ},
+  A.Finite →
+    c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) →
+      IsMinOn f ((convexHull ℝ) A) c →
+        (∀ x ∈ (convexHull ℝ) A, HasFDerivWithinAt f (g x) ((convexHull ℝ) A) x) →
+          (∀ x ∈ (convexHull ℝ) A, ∀ y ∈ (convexHull ℝ) A, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+            StrongConvexOn ((convexHull ℝ) A) μ f →
+              0 < μ →
+                μ ≤ L →
+                  ∃ D H C q,
+                    0 < D ∧
+                      0 < H ∧
+                        1 ≤ D * H ∧
+                          0 < C ∧
+                            0 < q ∧
+                              q < 1 ∧
+                                (∀ a ∈ (convexHull ℝ) A, ∃ x v t, FW.Run A f (fun z => ↑(g z)) x v t ∧ x 0 = a) ∧
+                                  ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                                    FW.Run A f (fun z => ↑(g z)) x v t →
+                                      (∃ T, FW.FirstHit x c T ∧ (x 0 ≠ c → ↑T ≤ FW.timeBound μ L D H ‖x 0 - c‖)) ∧
+                                        ∀ (i : ℕ), f (x i) - f c ≤ C * q ^ i
+@FW.Quadratic.candidate_count : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ},
+  A.Finite →
+    c ∉ A →
+      FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+        (FW.Quadratic.candidates A c).ncard ≤ A.ncard ^ 2
+@FW.Quadratic.last_gap_exact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      c ∉ A →
+        ∀ {j : ℕ},
+          FW.FirstHit x c (j + 1) →
+            ∃ s,
+              0 < s ∧
+                x j = FW.Quadratic.ray c (v j) s ∧
+                  FW.Quadratic.objective (x j) - FW.Quadratic.objective c = s ^ 2 * ‖c - v j‖ ^ 2
+@FW.Quadratic.bound_of_gap : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      c ∉ A →
+        ∀ {η : ℝ},
+          0 < η → (∀ r ∈ FW.Quadratic.gaps A c, η ≤ r) → ∀ {T : ℕ}, FW.FirstHit x c T → 2 ≤ T → ↑T + 2 ≤ 4 * D ^ 2 / η
+@FW.Quadratic.finite_horizon : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      c ∉ A →
+        IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+          ∃ N,
+            ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+              FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t → ∀ (T : ℕ), FW.FirstHit x c T → T ≤ N
+@FW.Quadratic.uniform_test : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      c ∉ A →
+        IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+          ∃ N,
+            ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+              FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t → ((∃ i, x i = c) ↔ x N = c)
+@FW.Quadratic.exists_unique_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E}, A.Finite → A.Nonempty → ∃! z, z ∈ (convexHull ℝ) A ∧ IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) z
+@FW.Quadratic.polytope_dichotomy : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+        have V := Set.extremePoints ℝ ((convexHull ℝ) A);
+        have g := fun p => ↑(fderiv ℝ FW.Quadratic.objective p);
+        (∀ z ∈ (convexHull ℝ) A, ∃ x v t, FW.Run V FW.Quadratic.objective g x v t ∧ x 0 = z) ∧
+          ((c ∈ V ∧
+              ∃ D H C q,
+                0 < D ∧
+                  0 < H ∧
+                    1 ≤ D * H ∧
+                      0 < C ∧
+                        0 < q ∧
+                          q < 1 ∧
+                            ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                              FW.Run V FW.Quadratic.objective g x v t →
+                                (∃ T, FW.FirstHit x c T ∧ (x 0 ≠ c → ↑T ≤ FW.timeBound 2 2 D H ‖x 0 - c‖)) ∧
+                                  ∀ (i : ℕ), FW.Quadratic.objective (x i) - FW.Quadratic.objective c ≤ C * q ^ i) ∨
+            c ∉ V ∧
+              ∃ N,
+                ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                  FW.Run V FW.Quadratic.objective g x v t → ∀ (T : ℕ), FW.FirstHit x c T → T ≤ N)
+FrankWolfe.Tetra.feasible_iff : ∀ (x : FrankWolfe.Tetra.Point),
+  FrankWolfe.Tetra.Feasible x ↔ x ∈ (convexHull ℝ) {y | FrankWolfe.Tetra.Vertex y}
+FrankWolfe.Tetra.vertex_iff_extreme : ∀ (x : FrankWolfe.Tetra.Point),
+  FrankWolfe.Tetra.Vertex x ↔ x ∈ Set.extremePoints ℝ ((convexHull ℝ) {y | FrankWolfe.Tetra.Vertex y})
+@FrankWolfe.Tetra.start_mem_interior : ∀ {e : ℝ},
+  0 < e → e ≤ 1 / 16 → FrankWolfe.Tetra.start e ∈ interior ((convexHull ℝ) {y | FrankWolfe.Tetra.Vertex y})
+FrankWolfe.Tetra.step_iff : ∀ (x z : FrankWolfe.Tetra.Point),
+  FrankWolfe.Tetra.Step x z ↔
+    ∃ y,
+      FrankWolfe.Tetra.Vertex y ∧
+        (∀ r ∈ (convexHull ℝ) {v | FrankWolfe.Tetra.Vertex v}, FrankWolfe.Tetra.dot x y ≤ FrankWolfe.Tetra.dot x r) ∧
+          z ∈ segment ℝ x y ∧ ∀ r ∈ segment ℝ x y, FrankWolfe.Tetra.q z ≤ FrankWolfe.Tetra.q r
+@FrankWolfe.Tetra.tetrahedron : ∀ {e : ℝ},
+  0 < e →
+    e ≤ 1 / 16 →
+      ∃ T,
+        FrankWolfe.Tetra.FirstHit e T ∧
+          FrankWolfe.Tetra.Bounds e T ∧
+            |↑T - Real.log (1 / e) / Real.log (5 / 3)| ≤ 4 ∧
+              8 / 35 ≤
+                  FrankWolfe.Tetra.q (FrankWolfe.Tetra.orbit e (T - 1)) /
+                    FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) ∧
+                |FrankWolfe.Tetra.q (FrankWolfe.Tetra.orbit e (T - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) -
+                        9 / 14| ≤
+                    4 * e ∧
+                  ∀ (m : ℕ), 16 ≤ m → e = 1 / ↑m → FrankWolfe.Tetra.TieFree e T
+@FrankWolfe.Tetra.FirstHit.arbitrary_runs : ∀ {e : ℝ} {T : ℕ},
+  FrankWolfe.Tetra.FirstHit e T →
+    0 < e →
+      e ≤ 1 / 16 →
+        ∀ (xs : ℕ → FrankWolfe.Tetra.Point),
+          FrankWolfe.Tetra.RunTo e xs (T + 1) →
+            (∀ i < T, xs i = FrankWolfe.Tetra.orbit e i) ∧
+              ∃ U,
+                (U = T ∨ U = T + 1) ∧
+                  FrankWolfe.Tetra.Hits xs U ∧
+                    |↑U - Real.log (1 / e) / Real.log (5 / 3)| ≤ 5 ∧
+                      8 / 35 ≤ FrankWolfe.Tetra.q (xs (U - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) ∧
+                        |FrankWolfe.Tetra.q (xs (U - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) - 9 / 14| ≤
+                          4 * e
+FrankWolfe.Tetra.reciprocal : ∀ (m : ℕ),
+  16 ≤ m →
+    have e := 1 / ↑m;
+    ∃ T,
+      FrankWolfe.Tetra.FirstHit e T ∧
+        FrankWolfe.Tetra.TieFree e T ∧
+          FrankWolfe.Tetra.Bounds e T ∧
+            ∀ (xs : ℕ → FrankWolfe.Tetra.Point),
+              FrankWolfe.Tetra.RunTo e xs T →
+                (∀ i ≤ T, xs i = FrankWolfe.Tetra.orbit e i) ∧
+                  FrankWolfe.Tetra.Hits xs T ∧
+                    8 / 35 ≤ FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) ∧
+                      |FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) - 9 / 14| ≤ 4 * e
+FrankWolfe.Tetra.unbounded : ∀ (N : ℕ),
+  have e := FrankWolfe.Tetra.dyadic (N + 5);
+  ∃ T,
+    N < T ∧
+      FrankWolfe.Tetra.FirstHit e T ∧
+        FrankWolfe.Tetra.TieFree e T ∧
+          FrankWolfe.Tetra.Bounds e T ∧
+            ∀ (xs : ℕ → FrankWolfe.Tetra.Point),
+              FrankWolfe.Tetra.RunTo e xs T →
+                (∀ i ≤ T, xs i = FrankWolfe.Tetra.orbit e i) ∧
+                  FrankWolfe.Tetra.Hits xs T ∧
+                    8 / 35 ≤ FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) ∧
+                      |FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (FrankWolfe.Tetra.start e) - 9 / 14| ≤ 4 * e
+@FrankWolfe.Tetra.orbit_valid : ∀ {e : ℝ},
+  0 < e →
+    e ≤ 1 / 16 →
+      ∀ (i : ℕ),
+        FrankWolfe.Tetra.Feasible (FrankWolfe.Tetra.orbit e i) ∧
+          FrankWolfe.Tetra.Oracle (FrankWolfe.Tetra.orbit e i) (FrankWolfe.Tetra.pick (FrankWolfe.Tetra.orbit e i)) ∧
+            FrankWolfe.Tetra.LineMin (FrankWolfe.Tetra.orbit e i) (FrankWolfe.Tetra.pick (FrankWolfe.Tetra.orbit e i))
+              (FrankWolfe.Tetra.orbit e (i + 1))
+FrankWolfe.Tetra.no_uniform_relative_rate : ∀ (C r : ℝ),
+  0 ≤ C →
+    0 ≤ r →
+      r < 1 →
+        ∃ k T,
+          4 ≤ k ∧
+            FrankWolfe.Tetra.FirstHit (FrankWolfe.Tetra.dyadic k) T ∧
+              FrankWolfe.Tetra.TieFree (FrankWolfe.Tetra.dyadic k) T ∧
+                C * r ^ (T - 1) * FrankWolfe.Tetra.q (FrankWolfe.Tetra.start (FrankWolfe.Tetra.dyadic k)) <
+                  FrankWolfe.Tetra.q (FrankWolfe.Tetra.orbit (FrankWolfe.Tetra.dyadic k) (T - 1))
+FrankWolfe.Tetra.grad_eq : ∀ (p : FrankWolfe.Tetra.Point), ↑(fderiv ℝ FrankWolfe.Tetra.q p) = FrankWolfe.Tetra.grad p
+FrankWolfe.Tetra.tetra_problem : FW.Problem FrankWolfe.Tetra.atoms FrankWolfe.Tetra.q FrankWolfe.Tetra.grad 0 2 6 4
+FrankWolfe.Tetra.full_run : ∀ (x : ℕ → FrankWolfe.Tetra.Point),
+  (FrankWolfe.Tetra.Feasible (x 0) ∧ ∀ (i : ℕ), FrankWolfe.Tetra.Step (x i) (x (i + 1))) ↔
+    ∃ b t, FW.Run FrankWolfe.Tetra.atoms FrankWolfe.Tetra.q FrankWolfe.Tetra.grad x b t
+FrankWolfe.Tetra.exact_iff : ∀ (x : ℕ → FrankWolfe.Tetra.Point),
+  FrankWolfe.Tetra.Exact x ↔ ∃ b t, FW.Run FrankWolfe.Tetra.atoms FrankWolfe.Tetra.q FrankWolfe.Tetra.grad x b t
+@FrankWolfe.Tetra.exact_from : ∀ {p : FrankWolfe.Tetra.Point},
+  p ∈ (convexHull ℝ) FrankWolfe.Tetra.atoms → ∃ x, FrankWolfe.Tetra.Exact x ∧ x 0 = p
+@FrankWolfe.Tetra.exact_orbit : ∀ {e : ℝ}, 0 < e → e ≤ 1 / 16 → FrankWolfe.Tetra.Exact (FrankWolfe.Tetra.orbit e)
+@FrankWolfe.Tetra.exact_hits : ∀ {x : ℕ → FrankWolfe.Tetra.Point},
+  FrankWolfe.Tetra.Exact x → ∃ T, FrankWolfe.Tetra.Hits x T ∧ (x 0 ≠ 0 → ↑T ≤ FW.timeBound 2 6 4 3 ‖x 0‖)
+@FrankWolfe.Tetra.precise_time : ∀ {e : ℝ},
+  0 < e →
+    e ≤ 1 / 16 →
+      ∀ {xs : ℕ → FrankWolfe.Tetra.Point},
+        FrankWolfe.Tetra.Exact xs →
+          xs 0 = FrankWolfe.Tetra.start e →
+            ∃ T,
+              FrankWolfe.Tetra.Hits xs T ∧
+                |↑T - Real.log (1 / e) / Real.log (5 / 3)| ≤ 5 ∧
+                  8 / 35 ≤ FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (xs 0) ∧
+                    |FrankWolfe.Tetra.q (xs (T - 1)) / FrankWolfe.Tetra.q (xs 0) - 9 / 14| ≤ 4 * e
+FrankWolfe.Tetra.exact_unbounded : ∀ (N : ℕ),
+  ∃ p ∈ interior ((convexHull ℝ) FrankWolfe.Tetra.atoms),
+    (∃ x, FrankWolfe.Tetra.Exact x ∧ x 0 = p) ∧
+      ∃ T, N < T ∧ ∀ (x : ℕ → FrankWolfe.Tetra.Point), FrankWolfe.Tetra.Exact x → x 0 = p → FrankWolfe.Tetra.Hits x T
+FrankWolfe.Tetra.pointwise_not_uniform : (∀ p ∈ (convexHull ℝ) FrankWolfe.Tetra.atoms,
+    ∃ x, FrankWolfe.Tetra.Exact x ∧ x 0 = p) ∧
+  (∀ (x : ℕ → FrankWolfe.Tetra.Point), FrankWolfe.Tetra.Exact x → ∃ T, FrankWolfe.Tetra.Hits x T) ∧
+    ¬∃ N, ∀ (x : ℕ → FrankWolfe.Tetra.Point), FrankWolfe.Tetra.Exact x → ∃ i ≤ N, x i = 0
+FrankWolfe.Tetra.absolute_not_relative : (∃ C r,
+    0 < C ∧
+      0 < r ∧
+        r < 1 ∧
+          ∀ (x : ℕ → FrankWolfe.Tetra.Point),
+            FrankWolfe.Tetra.Exact x → ∀ (i : ℕ), FrankWolfe.Tetra.q (x i) ≤ C * r ^ i) ∧
+  ¬∃ C r,
+      0 ≤ C ∧
+        0 ≤ r ∧
+          r < 1 ∧
+            ∀ (x : ℕ → FrankWolfe.Tetra.Point),
+              FrankWolfe.Tetra.Exact x → ∀ (i : ℕ), FrankWolfe.Tetra.q (x i) ≤ C * r ^ i * FrankWolfe.Tetra.q (x 0)
+@PlanarFW.Run.bound : ∀ {A : Finset PlanarFW.Point} {b h : PlanarFW.Point} {R C : ℝ} {X U : ℕ → PlanarFW.Point},
+  PlanarFW.Run A b X U →
+    PlanarFW.Geometry A b h R C →
+      X 0 ∈ PlanarFW.polygon A → ∀ {W : ℕ}, 4 * R * C < ↑W → ∀ {n : ℕ}, W + A.card ≤ n → X n = 0
+@PlanarFW.Run.bound_of_linear_ne_zero : ∀ {A : Finset PlanarFW.Point} {b h : PlanarFW.Point} {R C : ℝ}
+  {X U : ℕ → PlanarFW.Point},
+  PlanarFW.Run A b X U →
+    PlanarFW.Geometry A b h R C →
+      X 0 ∈ PlanarFW.polygon A → b ≠ 0 → ∀ {W : ℕ}, 4 * R * C < ↑W → ∀ {n : ℕ}, W + 2 ≤ n → X n = 0
+@PlanarFW.uniform_hitting : ∀ {A : Finset PlanarFW.Point} {b : PlanarFW.Point},
+  0 ∈ Set.extremePoints ℝ (PlanarFW.polygon A) →
+    (∀ z ∈ PlanarFW.polygon A, PlanarFW.obj b 0 ≤ PlanarFW.obj b z) →
+      ∃ N, ∀ (X U : ℕ → PlanarFW.Point), X 0 ∈ PlanarFW.polygon A → PlanarFW.Run A b X U → ∀ n ≥ N, X n = 0
+@PlanarFW.Quadratic.exists_run : ∀ {A : Finset PlanarFW.Point} (q : PlanarFW.Quadratic),
+  A.Nonempty → ∀ (x : PlanarFW.Point), ∃ X U, X 0 = x ∧ q.Run A X U
+@PlanarFW.Quadratic.uniform_hitting : ∀ {A : Finset PlanarFW.Point} {q : PlanarFW.Quadratic} {p : PlanarFW.Point},
+  q.PositiveDefinite →
+    p ∈ Set.extremePoints ℝ (PlanarFW.polygon A) →
+      (∀ z ∈ PlanarFW.polygon A, q.value p ≤ q.value z) →
+        ∃ N, ∀ (X U : ℕ → PlanarFW.Point), X 0 ∈ PlanarFW.polygon A → q.Run A X U → ∀ n ≥ N, X n = p
+@FW.Quartic.strict_convex : ∀ {S : Set FW.Quartic.Point}, Convex ℝ S → StrictConvexOn ℝ S FW.Quartic.cost
+@FW.Quartic.not_strongConvexOn : ∀ {μ : ℝ}, 0 < μ → ¬StrongConvexOn ((convexHull ℝ) FW.Quartic.atoms) μ FW.Quartic.cost
+FW.Quartic.hasFDerivAt_cost : ∀ (p : FW.Quartic.Point),
+  HasFDerivAt FW.Quartic.cost { toLinearMap := FW.Quartic.grad p, cont := ⋯ } p
+@FW.Quartic.gradient_lipschitz : ∀ {p q : FW.Quartic.Point},
+  p ∈ (convexHull ℝ) FW.Quartic.atoms →
+    q ∈ (convexHull ℝ) FW.Quartic.atoms →
+      FW.Quartic.dot (FW.Quartic.gradient p - FW.Quartic.gradient q) (FW.Quartic.gradient p - FW.Quartic.gradient q) ≤
+        3 ^ 2 * FW.Quartic.dot (p - q) (p - q)
+FW.Quartic.vertices : Set.extremePoints ℝ ((convexHull ℝ) FW.Quartic.atoms) = FW.Quartic.atoms
+@FW.Quartic.finite : ∀ {x v : ℕ → FW.Quartic.Point} {t : ℕ → ℝ},
+  FW.Run FW.Quartic.atoms FW.Quartic.cost FW.Quartic.grad x v t → ∃ T, FW.FirstHit x 0 T
+@FW.Quartic.slow_family : ∀ {ε : ℝ},
+  0 < ε →
+    ε ≤ 1 / 10 →
+      have A := Set.extremePoints ℝ ((convexHull ℝ) FW.Quartic.atoms);
+      have g := fun p => ↑(fderiv ℝ FW.Quartic.cost p);
+      (∃ x v t, FW.Run A FW.Quartic.cost g x v t ∧ x 0 = FW.Quartic.start ε) ∧
+        ∀ (x v : ℕ → FW.Quartic.Point) (t : ℕ → ℝ),
+          FW.Run A FW.Quartic.cost g x v t → x 0 = FW.Quartic.start ε → ∃ T, FW.FirstHit x 0 T ∧ 1 / (60 * ε ^ 2) < ↑T
+FW.Quartic.polynomial_error : ∀ (i : ℕ),
+  1 ≤ i →
+    ∃ x v t,
+      FW.Run FW.Quartic.atoms FW.Quartic.cost FW.Quartic.grad x v t ∧
+        1 / (640000 * ↑i ^ 2) ≤ FW.Quartic.cost (x i) - FW.Quartic.cost 0
+@FW.Quartic.no_uniform_log : ∀ {a b : ℝ},
+  0 ≤ a →
+    0 ≤ b →
+      ∃ ε,
+        0 < ε ∧
+          ε ≤ 1 / 10 ∧
+            ∃ x v t T,
+              FW.Run FW.Quartic.atoms FW.Quartic.cost FW.Quartic.grad x v t ∧
+                x 0 = FW.Quartic.start ε ∧ FW.FirstHit x 0 T ∧ a + b * Real.log (2 / ‖x 0‖) < ↑T
+@FW.Quartic.no_absolute_geometric : ∀ {C q : ℝ},
+  0 < C →
+    0 < q →
+      q < 1 →
+        ∃ x v t i,
+          FW.Run FW.Quartic.atoms FW.Quartic.cost FW.Quartic.grad x v t ∧
+            C * q ^ i < FW.Quartic.cost (x i) - FW.Quartic.cost 0
+@FW.exists_exposing_normal : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {c : E}, A.Finite → c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) → ∃ h, ∀ w ∈ A, w ≠ c → 1 ≤ h (w - c)
+@FW.exposed_diameter : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E},
+  A.Finite →
+    c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) →
+      ∀ (h : E →L[ℝ] ℝ),
+        (∀ w ∈ A, w ≠ c → 1 ≤ h (w - c)) →
+          0 < Metric.diam ((convexHull ℝ) A) → FW.Exposes A c (↑h) (Metric.diam ((convexHull ℝ) A)) ‖h‖
+@FW.prescribed_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {c : E}
+  {f : E → ℝ} {g : E → E →L[ℝ] ℝ} {μ L : ℝ},
+  A.Finite →
+    c ∈ Set.extremePoints ℝ ((convexHull ℝ) A) →
+      IsMinOn f ((convexHull ℝ) A) c →
+        (∀ x ∈ (convexHull ℝ) A, HasFDerivWithinAt f (g x) ((convexHull ℝ) A) x) →
+          (∀ x ∈ (convexHull ℝ) A, ∀ y ∈ (convexHull ℝ) A, ‖g y - g x‖ ≤ L * ‖y - x‖) →
+            StrongConvexOn ((convexHull ℝ) A) μ f →
+              0 < μ →
+                μ ≤ L →
+                  ∀ (h : E →L[ℝ] ℝ),
+                    (∀ w ∈ A, w ≠ c → 1 ≤ h (w - c)) →
+                      ∀ {x v : ℕ → E} {t : ℕ → ℝ},
+                        FW.Run A f (fun z => ↑(g z)) x v t →
+                          x 0 ≠ c →
+                            have D := Metric.diam ((convexHull ℝ) A);
+                            have K := L / μ * D ^ 2 * ‖h‖ ^ 2;
+                            ∃ T,
+                              (x T = c ∧ ∀ i < T, x i ≠ c) ∧
+                                ↑T ≤
+                                  ↑⌈16 * K⌉₊ + 2 +
+                                    (2 * Real.log K + 4 * Real.log (D / ‖x 0 - c‖)) / -Real.log (1 - 1 / (4 * K))
+reciprocal_bounds : ∀ (m : ℕ),
+  16 ≤ m →
+    have ε := 1 / ↑m;
+    ∃ T,
+      0 < ε ∧
+        ε ≤ 1 / 16 ∧
+          FrankWolfe.Tetra.start ε ∈ interior ((convexHull ℝ) FrankWolfe.Tetra.atoms) ∧
+            (∃ x, FrankWolfe.Tetra.Exact x ∧ x 0 = FrankWolfe.Tetra.start ε) ∧
+              FrankWolfe.Tetra.TieFree ε T ∧
+                2 + Real.log (1 + 4 / (45 * ε)) / Real.log (5 / 3) ≤ ↑T ∧
+                  T ≤ 2 + ⌈Real.log (1 + 6 / (5 * ε)) / Real.log (5 / 3)⌉₊ ∧
+                    ∀ (x : ℕ → FrankWolfe.Tetra.Point),
+                      FrankWolfe.Tetra.Exact x → x 0 = FrankWolfe.Tetra.start ε → x T = 0 ∧ ∀ i < T, x i ≠ 0
+@FW.Quadratic.tightPairs_finite : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E}, A.Finite → ∀ (c : E), (FW.Quadratic.tightPairs A c).Finite
+@FW.Quadratic.tight_hull : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    c ∈ (convexHull ℝ) (FW.Quadratic.tightAtoms A c)
+@FW.Quadratic.tightPairs_nonempty : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    c ∉ A → (FW.Quadratic.tightPairs A c).Nonempty
+@FW.Quadratic.face_step : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      ∀ {i : ℕ},
+        x i ≠ c →
+          inner ℝ c (x (i + 1)) = FW.Quadratic.objective c →
+            v i ∈ FW.Quadratic.tightAtoms A c ∧ (t i < 1 → inner ℝ c (x i) = FW.Quadratic.objective c)
+@FW.Quadratic.penultimate_pair : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      c ∉ A →
+        ∀ {i : ℕ},
+          FW.FirstHit x c (i + 2) →
+            (v i, v (i + 1)) ∈ FW.Quadratic.tightPairs A c ∧
+              FW.Quadratic.objective (x (i + 1)) - FW.Quadratic.objective c =
+                  FW.Quadratic.pairValue c (v i, v (i + 1)) ∧
+                inner ℝ (x (i + 1)) (v (i + 1)) = inner ℝ (v i) (v (i + 1))
+@FW.Quadratic.pair_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ},
+  A.Finite →
+    FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+      c ∉ A → ∃ η, 0 < η ∧ IsLeast (FW.Quadratic.pairValue c '' FW.Quadratic.tightPairs A c) η
+@FW.Quadratic.face_horizon : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      c ∉ A →
+        IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+          have d := Metric.diam ((convexHull ℝ) A);
+          ∃ η,
+            0 < η ∧
+              IsLeast (FW.Quadratic.pairValue c '' FW.Quadratic.tightPairs A c) η ∧
+                ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                  FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+                    ∀ (T : ℕ), FW.FirstHit x c T → 2 ≤ T → ↑T + 2 ≤ 4 * d ^ 2 / η
+@FW.Quadratic.support_suffix : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      ∀ {m T : ℕ},
+        FW.FirstHit x c T →
+          (∀ (i : ℕ), m ≤ i → i < T → t i < 1) → ∀ j ≤ T, m ≤ j → inner ℝ c (x j) = FW.Quadratic.objective c
+@FW.Quadratic.suffix_score : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      ∀ {m k : ℕ},
+        FW.FirstHit x c (k + 1) →
+          (∀ (i : ℕ), m ≤ i → i ≤ k → t i < 1) → ∀ {j : ℕ}, m ≤ j → j ≤ k → inner ℝ (x j) (v j) ≤ inner ℝ (x k) (v k)
+@FW.Quadratic.suffix_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      c ∉ A →
+        ∀ {i m : ℕ},
+          FW.FirstHit x c (i + 2) →
+            (∀ (j : ℕ), m ≤ j → j < i + 2 → t j < 1) →
+              ∀ {r δ : ℝ},
+                (∀ y ∈ (convexHull ℝ) A, FW.Quadratic.objective y ≤ r) →
+                  (∀ p ∈ FW.Quadratic.tightPairs A c, δ ≤ FW.Quadratic.deficit c p) →
+                    ↑(i + 2 - m) * δ ≤ r - FW.Quadratic.objective c
+@FW.Quadratic.interior_after : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      ∀ {ν : ℝ},
+        0 < ν →
+          (∀ w ∈ A, ν ≤ FW.Quadratic.objective w - FW.Quadratic.objective c) →
+            ∀ {i : ℕ}, ⌊4 * D ^ 2 / ν⌋₊ - 3 ≤ i → t i < 1
+@FW.Quadratic.radius_on_hull : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {r : ℝ}, (∀ z ∈ A, FW.Quadratic.objective z ≤ r) → ∀ z ∈ (convexHull ℝ) A, FW.Quadratic.objective z ≤ r
+@FW.Quadratic.two_horizons : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      c ∉ A →
+        IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+          have d := Metric.diam ((convexHull ℝ) A);
+          ∃ η δ ν r,
+            0 < η ∧
+              0 < δ ∧
+                0 < ν ∧
+                  IsLeast (FW.Quadratic.pairValue c '' FW.Quadratic.tightPairs A c) η ∧
+                    IsLeast (FW.Quadratic.deficit c '' FW.Quadratic.tightPairs A c) δ ∧
+                      IsLeast ((fun a => FW.Quadratic.objective a - FW.Quadratic.objective c) '' A) ν ∧
+                        IsGreatest (FW.Quadratic.objective '' A) r ∧
+                          ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                            FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+                              ∀ (T : ℕ),
+                                FW.FirstHit x c T →
+                                  2 ≤ T →
+                                    ↑T + 2 ≤ 4 * d ^ 2 / η ∧
+                                      ↑(T - (⌊4 * d ^ 2 / ν⌋₊ - 3)) * δ ≤ r - FW.Quadratic.objective c
+@FW.Quadratic.tight_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      c ∉ A →
+        IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+          ∀ {r : ℝ},
+            (∀ z ∈ A, FW.Quadratic.objective z = r) →
+              ∃ δ,
+                0 < δ ∧
+                  IsLeast (FW.Quadratic.deficit c '' FW.Quadratic.tightPairs A c) δ ∧
+                    ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                      FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+                        ∀ (T : ℕ), FW.FirstHit x c T → ↑T * δ ≤ r - FW.Quadratic.objective c
+@FW.geometric_error : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {μ L D H : ℝ} {h : E →ₗ[ℝ] ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      FW.Run A f g x v t →
+        0 < μ →
+          ∀ {M : ℝ},
+            0 ≤ M →
+              (∀ (z : E), |(g c) z| ≤ M * ‖z‖) →
+                ∀ (i : ℕ),
+                  have K := FW.condition μ L D H;
+                  have J := ⌈16 * K⌉₊;
+                  f (x i) - f c ≤ (M + L / 2 * D) * (√K * D) / FW.decay K ^ (J + 1) * FW.decay K ^ i
+@FW.Quartic.slow_error : ∀ {x v : ℕ → FW.Quartic.Point} {t : ℕ → ℝ} {ε : ℝ},
+  FW.Run FW.Quartic.atoms FW.Quartic.cost FW.Quartic.grad x v t →
+    x 0 = FW.Quartic.start ε →
+      0 < ε →
+        ε ≤ 1 / 10 →
+          ∀ {i : ℕ}, ↑i ≤ 1 / (60 * ε ^ 2) → (x i).2.1 ≤ -ε / 2 ∧ ε ^ 4 / 64 ≤ FW.Quartic.cost (x i) - FW.Quartic.cost 0
+@FW.Quadratic.direct_near : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t →
+      c ∉ A →
+        ∀ {η : ℝ},
+          IsLeast (FW.Quadratic.pairValue c '' FW.Quadratic.tightPairs A c) η →
+            FW.Quadratic.objective (x 0) - FW.Quadratic.objective c < η →
+              x 0 ≠ c → ∀ {T : ℕ}, FW.FirstHit x c T → T = 1 ∧ ∃ u ∈ A, ∃ s, 0 < s ∧ x 0 = FW.Quadratic.ray c u s
+@FW.Quadratic.near_failure : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {A : Set E}
+  {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+        c ∉ A →
+          ¬FW.Quadratic.OnOneLine ((convexHull ℝ) A) c →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ∃ z ∈ (convexHull ℝ) A,
+                  z ≠ c ∧
+                    ‖z - c‖ < ε ∧
+                      ∀ (x v : ℕ → E) (t : ℕ → ℝ),
+                        FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t → x 0 = z → ∀ (i : ℕ), x i ≠ c
+@FW.Quadratic.one_step_on_line : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E} {D : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Problem ((convexHull ℝ) A) FW.Quadratic.objective FW.Quadratic.derivative c 2 2 D →
+    FW.Quadratic.OnOneLine ((convexHull ℝ) A) c →
+      FW.Run A FW.Quadratic.objective FW.Quadratic.derivative x v t → x 1 = c
+@FW.Quadratic.pointwise_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Set E} {c : E},
+  A.Finite →
+    c ∈ (convexHull ℝ) A →
+      IsMinOn FW.Quadratic.objective ((convexHull ℝ) A) c →
+        have V := Set.extremePoints ℝ ((convexHull ℝ) A);
+        (∀ (x v : ℕ → E) (t : ℕ → ℝ), FW.Run V FW.Quadratic.objective FW.Quadratic.derivative x v t → ∃ T, x T = c) ↔
+          c ∈ V ∨ FW.Quadratic.OnOneLine ((convexHull ℝ) A) c
+@PlanarFW.Smooth.strip_bound : ∀ {A : Finset PlanarFW.Point} {h : PlanarFW.Point} {f : PlanarFW.Point → ℝ}
+  {G : PlanarFW.Point → PlanarFW.Point →ₗ[ℝ] ℝ} {x v : ℕ → PlanarFW.Point} {t : ℕ → ℝ} {L D : ℝ},
+  FW.Problem (↑A) f G 0 0 L D →
+    (∀ z ∈ PlanarFW.polygon A, f z = f 0 → z = 0) →
+      FW.Run (↑A) f G x v t → PlanarFW.Exposes A h → ∀ {W : ℕ}, (∀ i ≥ W, PlanarFW.dot h (x i) < 1) → x (W + A.card) = 0
+@PlanarFW.Smooth.uniform_hitting : ∀ {A : Finset PlanarFW.Point} {f : PlanarFW.Point → ℝ} {L : ℝ}
+  {g : PlanarFW.Point → PlanarFW.Point →L[ℝ] ℝ},
+  0 ∈ Set.extremePoints ℝ (PlanarFW.polygon A) →
+    IsMinOn f (PlanarFW.polygon A) 0 →
+      (∀ z ∈ PlanarFW.polygon A, f z = f 0 → z = 0) →
+        (∀ z ∈ PlanarFW.polygon A, HasFDerivWithinAt f (g z) (PlanarFW.polygon A) z) →
+          (∀ z ∈ PlanarFW.polygon A, ∀ y ∈ PlanarFW.polygon A, ‖g y - g z‖ ≤ L * ‖y - z‖) →
+            0 < L →
+              ConvexOn ℝ (PlanarFW.polygon A) f →
+                ∃ W,
+                  ∀ (x v : ℕ → PlanarFW.Point) (t : ℕ → ℝ), FW.Run (↑A) f (fun y => ↑(g y)) x v t → x (W + A.card) = 0
+@FW.Exposes.relative_floor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {h : E →ₗ[ℝ] ℝ} {μ L D H : ℝ} {x v : ℕ → E} {t : ℕ → ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      0 < μ →
+        FW.Run A f g x v t →
+          ∀ {i : ℕ},
+            ⌈16 * FW.condition μ L D H⌉₊ ≤ i →
+              x i ≠ c → min (1 / 2) (1 / FW.condition μ L D H) * (f (x 0) - f c) ≤ f (x i) - f c
+@FW.Exposes.common_of_reduction : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {h : E →ₗ[ℝ] ℝ} {μ L D H : ℝ},
+  FW.Exposes A c h D H →
+    FW.Problem A f g c μ L D →
+      0 < μ →
+        ∀ {ε : ℝ},
+          ε < min (1 / 2) (1 / FW.condition μ L D H) →
+            ∀ {n : ℕ},
+              (∀ (x v : ℕ → E) (t : ℕ → ℝ), FW.Run A f g x v t → f (x n) - f c ≤ ε * (f (x 0) - f c)) →
+                ∀ (x v : ℕ → E) (t : ℕ → ℝ), FW.Run A f g x v t → x (max n ⌈16 * FW.condition μ L D H⌉₊) = c
+@FW.uniform_relative_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {h : E →ₗ[ℝ] ℝ} {μ L D H : ℝ},
+  FW.Problem A f g c μ L D → FW.Exposes A c h D H → 0 < μ → (FW.UniformRelative A f g c ↔ FW.CommonTime A f g c)
+@FW.block_reduction_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E}
+  {f : E → ℝ} {g : E → E →ₗ[ℝ] ℝ} {c : E} {h : E →ₗ[ℝ] ℝ} {μ L D H : ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      0 < μ →
+        ((∃ n q,
+            0 ≤ q ∧ q < 1 ∧ ∀ (x v : ℕ → E) (t : ℕ → ℝ), FW.Run A f g x v t → f (x n) - f c ≤ q * (f (x 0) - f c)) ↔
+          FW.CommonTime A f g c)
+@FW.nearly_unchanged : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {A : Set E} {f : E → ℝ}
+  {g : E → E →ₗ[ℝ] ℝ} {c : E} {h : E →ₗ[ℝ] ℝ} {μ L D H : ℝ},
+  FW.Problem A f g c μ L D →
+    FW.Exposes A c h D H →
+      0 < μ →
+        ¬FW.CommonTime A f g c →
+          ∀ (n : ℕ) {q : ℝ},
+            0 ≤ q →
+              q < 1 →
+                ∃ x v t,
+                  FW.Run A f g x v t ∧
+                    0 < f (x 0) - f c ∧ q * (f (x 0) - f c) < f (x n) - f c ∧ f (x n) - f c ≤ f (x 0) - f c
+FrankWolfe.Tetra.relative_supremum : ∀ (n : ℕ),
+  IsLUB
+    {r |
+      ∃ x,
+        FrankWolfe.Tetra.Exact x ∧
+          0 < FrankWolfe.Tetra.q (x 0) ∧ r = FrankWolfe.Tetra.q (x n) / FrankWolfe.Tetra.q (x 0)}
+    1

@@ -1,0 +1,151 @@
+FW.polytope_logarithmic -> FW.exposes_of_extreme
+FW.polytope_logarithmic -> FW.problem_of_smooth -> FW.smooth_upper
+FW.polytope_logarithmic -> FW.problem_of_smooth -> FW.strong_lower
+FW.polytope_logarithmic -> FW.logarithmic_bound
+FW.polytope_logarithmic -> FW.absolute_geometric
+FW.logarithmic_bound -> FW.Exposes.prefix_power -> FW.Exposes.geometric -> FW.Exposes.contract
+FW.polytope_finite -> FW.finite_hit
+FW.Quadratic.uniform_test -> FW.Quadratic.finite_horizon
+FW.Quadratic.polytope_dichotomy -> FW.Quadratic.finite_horizon
+FW.Quadratic.polytope_dichotomy -> _private.Nonvertex.0.FW.Quadratic.vertex_case -> FW.logarithmic_bound
+FrankWolfe.Tetra.pointwise_not_uniform -> FrankWolfe.Tetra.exact_unbounded -> FrankWolfe.Tetra.unbounded
+FrankWolfe.Tetra.pointwise_not_uniform -> FrankWolfe.Tetra.exact_hits -> FW.strong_finite_hit
+FrankWolfe.Tetra.absolute_not_relative -> FrankWolfe.Tetra.exact_decay -> FW.absolute_geometric
+FrankWolfe.Tetra.absolute_not_relative -> FrankWolfe.Tetra.no_uniform_relative_rate
+FrankWolfe.Tetra.precise_time -> FrankWolfe.Tetra.FirstHit.arbitrary_runs
+PlanarFW.Quadratic.uniform_hitting -> PlanarFW.uniform_hitting
+FW.Quartic.slow_family -> FW.Quartic.slow_hit -> FW.Quartic.finite -> FW.finite_hit
+FW.Quartic.slow_family -> FW.Quartic.fderiv_cost -> FW.Quartic.hasFDerivAt_cost
+FW.Quartic.no_absolute_geometric -> FW.Quartic.polynomial_error
+FW.prescribed_bound -> FW.problem_of_smooth
+FW.prescribed_bound -> FW.logarithmic_hit
+FW.prescribed_bound -> FW.exposed_diameter
+reciprocal_bounds -> FrankWolfe.Tetra.reciprocal
+FW.Quadratic.penultimate_pair -> FW.Quadratic.last_gap_exact
+FW.Quadratic.penultimate_pair -> FW.Quadratic.output_orthogonal
+FW.Quadratic.two_horizons -> FW.Quadratic.tightPairs_nonempty
+FW.Quadratic.two_horizons -> FW.Quadratic.suffix_linear -> FW.Quadratic.penultimate_pair
+FW.Quadratic.two_horizons -> FW.Quadratic.face_horizon
+FW.Quadratic.two_horizons -> FW.Quadratic.suffix_linear -> FW.Quadratic.suffix_score
+FW.Quadratic.two_horizons -> FW.Quadratic.interior_after
+FW.Quadratic.tight_linear -> FW.Quadratic.suffix_linear
+FW.Quadratic.tight_linear -> FW.Quadratic.tightPairs_nonempty
+FW.Quadratic.tight_linear -> FW.Quadratic.suffix_linear -> FW.Quadratic.penultimate_pair
+FW.geometric_error -> FW.Exposes.initial_distance
+FW.Quartic.slow_error -> FW.Quartic.slow_prefix
+FW.Quadratic.direct_near -> FW.Quadratic.penultimate_pair
+FW.Quadratic.near_failure -> FW.Quadratic.direct_near
+FW.Quadratic.near_failure -> FW.Quadratic.pair_minimum
+FW.Quadratic.pointwise_iff -> FW.Quadratic.near_failure
+FW.Quadratic.pointwise_iff -> FW.Quadratic.one_step_on_line
+FW.Quadratic.pointwise_iff -> FW.Quadratic.polytope_dichotomy
+FW.Quadratic.pointwise_iff -> FW.Quadratic.run_exists
+PlanarFW.Smooth.uniform_hitting -> PlanarFW.Smooth.strip_bound
+PlanarFW.Smooth.uniform_hitting -> FW.problem_of_smooth
+PlanarFW.Smooth.uniform_hitting -> _private.PlanarOrder.0.PlanarFW.Smooth.strip_entry -> FW.Problem.energy_le
+PlanarFW.Smooth.strip_bound -> PlanarFW.count_slopes
+PlanarFW.Smooth.strip_bound -> _private.PlanarOrder.0.PlanarFW.Smooth.orientation -> PlanarFW.det_cross
+FW.Exposes.relative_floor -> FW.Exposes.distance_before
+FW.Exposes.relative_floor -> FW.Exposes.close
+FW.uniform_relative_iff -> FW.Exposes.common_of_reduction -> FW.Exposes.relative_floor
+FW.block_reduction_iff -> FW.Exposes.common_of_reduction -> FW.Exposes.relative_floor
+FW.nearly_unchanged -> FW.block_reduction_iff
+FrankWolfe.Tetra.relative_supremum -> FW.nearly_unchanged
+FrankWolfe.Tetra.relative_supremum -> FrankWolfe.Tetra.pointwise_not_uniform
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+replaying 28308 declarations into an empty environment
+checked FW.exposes_of_extreme
+checked FW.Problem.energy_le
+checked FW.finite_hit
+checked FW.strong_finite_hit
+checked FW.Exposes.distance_before
+checked FW.Exposes.interval
+checked FW.Exposes.contract
+checked FW.Exposes.prefix_power
+checked FW.logarithmic_bound
+checked FW.logarithmic_hit
+checked FW.absolute_geometric
+checked FW.smooth_upper
+checked FW.strong_lower
+checked FW.exists_run
+checked FW.problem_of_smooth
+checked FW.polytope_finite
+checked FW.polytope_logarithmic
+checked FW.Quadratic.candidate_count
+checked FW.Quadratic.last_gap_exact
+checked FW.Quadratic.bound_of_gap
+checked FW.Quadratic.finite_horizon
+checked FW.Quadratic.uniform_test
+checked FW.Quadratic.exists_unique_minimum
+checked FW.Quadratic.polytope_dichotomy
+checked FrankWolfe.Tetra.feasible_iff
+checked FrankWolfe.Tetra.vertex_iff_extreme
+checked FrankWolfe.Tetra.start_mem_interior
+checked FrankWolfe.Tetra.step_iff
+checked FrankWolfe.Tetra.tetrahedron
+checked FrankWolfe.Tetra.FirstHit.arbitrary_runs
+checked FrankWolfe.Tetra.reciprocal
+checked FrankWolfe.Tetra.unbounded
+checked FrankWolfe.Tetra.orbit_valid
+checked FrankWolfe.Tetra.no_uniform_relative_rate
+checked FrankWolfe.Tetra.grad_eq
+checked FrankWolfe.Tetra.tetra_problem
+checked FrankWolfe.Tetra.full_run
+checked FrankWolfe.Tetra.exact_iff
+checked FrankWolfe.Tetra.exact_from
+checked FrankWolfe.Tetra.exact_orbit
+checked FrankWolfe.Tetra.exact_hits
+checked FrankWolfe.Tetra.precise_time
+checked FrankWolfe.Tetra.exact_unbounded
+checked FrankWolfe.Tetra.pointwise_not_uniform
+checked FrankWolfe.Tetra.absolute_not_relative
+checked PlanarFW.Run.bound
+checked PlanarFW.Run.bound_of_linear_ne_zero
+checked PlanarFW.uniform_hitting
+checked PlanarFW.Quadratic.exists_run
+checked PlanarFW.Quadratic.uniform_hitting
+checked FW.Quartic.strict_convex
+checked FW.Quartic.not_strongConvexOn
+checked FW.Quartic.hasFDerivAt_cost
+checked FW.Quartic.gradient_lipschitz
+checked FW.Quartic.vertices
+checked FW.Quartic.finite
+checked FW.Quartic.slow_family
+checked FW.Quartic.polynomial_error
+checked FW.Quartic.no_uniform_log
+checked FW.Quartic.no_absolute_geometric
+checked FW.exists_exposing_normal
+checked FW.exposed_diameter
+checked FW.prescribed_bound
+checked reciprocal_bounds
+checked FW.Quadratic.tightPairs_finite
+checked FW.Quadratic.tight_hull
+checked FW.Quadratic.tightPairs_nonempty
+checked FW.Quadratic.face_step
+checked FW.Quadratic.penultimate_pair
+checked FW.Quadratic.pair_minimum
+checked FW.Quadratic.face_horizon
+checked FW.Quadratic.support_suffix
+checked FW.Quadratic.suffix_score
+checked FW.Quadratic.suffix_linear
+checked FW.Quadratic.interior_after
+checked FW.Quadratic.radius_on_hull
+checked FW.Quadratic.two_horizons
+checked FW.Quadratic.tight_linear
+checked FW.geometric_error
+checked FW.Quartic.slow_error
+checked FW.Quadratic.direct_near
+checked FW.Quadratic.near_failure
+checked FW.Quadratic.one_step_on_line
+checked FW.Quadratic.pointwise_iff
+checked PlanarFW.Smooth.strip_bound
+checked PlanarFW.Smooth.uniform_hitting
+checked FW.Exposes.relative_floor
+checked FW.Exposes.common_of_reduction
+checked FW.uniform_relative_iff
+checked FW.block_reduction_iff
+checked FW.nearly_unchanged
+checked FrankWolfe.Tetra.relative_supremum
+kernel replay passed

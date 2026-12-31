@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "sdk": "Lean v4.32.0-rc1",
+  "lean_rev": "b4812ae53eea93439ad5dce5a5c26591c31cb697",
+  "mathlib_rev": "a592298ec0fdbd7c1d2f1e14915b44441039fbfd",
+  "note": "All local proof modules built from source. External library objects cached. Process wall time and maximum RSS from macOS time -lp. No additive timing claim.",
+  "paper_sha256": "47e863d856c9fe11cf7479eb9e7c6b6a03cd0d7c1c83633dd1cb314f1d5940af",
+  "tex_sha256": "a0108b338d73449ebc0ef8f1ffd8915ba9624e7a987631260039d493d9a7eac7",
+  "timings": {
+    "Build": {
+      "wall_s": 142.46,
+      "max_rss_bytes": 2455420928
+    },
+    "Current": {
+      "wall_s": 9.39,
+      "max_rss_bytes": 688259072
+    },
+    "Contracts": {
+      "wall_s": 8.92,
+      "max_rss_bytes": 2328133632
+    },
+    "Types": {
+      "wall_s": 2.42,
+      "max_rss_bytes": 2340372480
+    },
+    "Axioms": {
+      "wall_s": 2.25,
+      "max_rss_bytes": 2333016064
+    },
+    "Replay": {
+      "wall_s": 29.16,
+      "max_rss_bytes": 2562686976
+    },
+    "Modules": {
+      "wall_s": 109.4,
+      "max_rss_bytes": 1986052096
+    }
+  },
+  "exit_codes": {
+    "Build": 0,
+    "Current": 0,
+    "Contracts": 0,
+    "Types": 0,
+    "Axioms": 0,
+    "Replay": 0,
+    "Modules": 0
+  },
+  "records": {
+    "Axioms.log": "653709cb4b34271bf1d8c375b95bfbd763d987a11c99f8210a54cf82adf92e7d",
+    "Build.log": "debe98a669801bbf29e20fbc4b52cfd5b77bf59c2e57e165a273aa0d241084c4",
+    "Contracts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Modules.log": "0f52907e2e77eed2d15fe88bcc2c695d105a284c9061b14270f4068afac2f548",
+    "Replay.log": "47dd394837f79817e9e14384e670b56e367ec1bc7d97f73c56272656713dea51",
+    "Types.log": "27bc1de2b68c1c7f69fcec29d793646011eaa47cd4872b94be4a0e62aa8e16a2"
+  },
+  "inputs": {
+    "checks/Axioms.lean": "4dd42ddbe6ecbef6e9089a6b6756ac67688eba678ebe26dd9e79df08a23e7569",
+    "checks/Contracts.lean": "efbd2b39223296cdb8c0b5f30d584c61fd85e6c08a1cf70633bb63919e37514c",
+    "checks/Replay.lean": "f6d1b8da542525458b055f0aee9f1f975ec98f29566b2862c75bf8c0144b286d",
+    "checks/Types.lean": "43f5ae38d768c0aaf26aff4b5b39c02645fb6d072087df8d1facd0b32cb80a26",
+    "lean/Analysis.lean": "f1a8519f2076e1c23d7bb458d569b6359cac57636989df2cc28be423cbc545c9",
+    "lean/BlockRates.lean": "9ef5f004251cee0dc2c36999a9cabd2270f802cdc125f127fe1c427e41e898b0",
+    "lean/ExactTermination.lean": "36c7513e0e680fc4ba8edec4108e5eb1351e8d3582eb2822165cfd2c5f34ac73",
+    "lean/ExactTime.lean": "c561b610f4e34864b5cbf6ac4ee59a265a1a6d057ab75609abf6c98717ee30b3",
+    "lean/Explicit.lean": "3fd733c6e499e9a2f92b7aeb19d737a1873953b27bccf9e668a6082cb2c28764",
+    "lean/LocalRays.lean": "57a31f1f00a655bb6cf220de5121b40bbbd10dacf8771d9716d72bb308e8adc1",
+    "lean/Nonvertex.lean": "b6434b4844725ebca6f1715d9263bbd3012cd896119e3c08751ed791f3c03495",
+    "lean/Pairs.lean": "3ec2f59644edb7a537dc3bd1154f39e60a2388f0d798d48940ddc36db1ddf937",
+    "lean/PlanarOrder.lean": "ee4af20e6cbd7c144e277bb6689393f94ded021bdcd9a810053e2d7a2579574b",
+    "lean/Plane.lean": "f3e153ae3ae25d5e04a31286c31dd427fc8e238f5acf76755da2ad52a6a05fff",
+    "lean/Relative.lean": "eea81a6bf18640bc7af30fc1dad79563f42e937153313117cb0c11c9b73f2534",
+    "lean/Slow.lean": "9139c33ea78d8d67d077c525024c3f8142a99b9fe6b4a1c139e92fc6b06e6605",
+    "lean/Tetra.lean": "7311a0e66220f19641806f7effdd9c74f1ee2758ccc7670ab36a2841fee83110",
+    "lean/Vertex.lean": "0ddec60e5d4438db0762909ace3a05b1771b20f0b09f4bd185bfbb47ecd24284",
+    "lean/Witness.lean": "f13cec2be04a1359b7beaabe4e9c2315a4c0a3407d4eac38e86e5c68c58cb139"
+  },
+  "files": {
+    "lakefile.toml": "c88dbb86ba2d4328779f3f5a04173f18045585d0646d1e8cf32388902875e7eb",
+    "lean-toolchain": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
+    "lake-manifest.json": "4e723f6484ec1ff21c79dca5330dd3952d98c2973718e0abe48ddbf01902a8fa"
+  },
+  "proof_source": "The proof sources are unchanged from the checked research version. Its logs and timings document the underlying proof build. The manuscript digests identify this edition. Use verify.sh for a fresh run."
+}

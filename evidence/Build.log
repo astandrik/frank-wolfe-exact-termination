@@ -1,0 +1,17 @@
+✔ [1944/1947] Built Vertex (13s)
+✔ [2354/2369] Built Plane (9.2s)
+✔ [2355/2369] Built Slow (14s)
+✔ [2356/2369] Built Tetra (10s)
+✔ [2357/2369] Built Relative (11s)
+✔ [2358/2369] Built Analysis (9.6s)
+✔ [2360/2369] Built Witness (12s)
+✔ [2361/2369] Built PlanarOrder (3.9s)
+✔ [2362/2369] Built Nonvertex (4.6s)
+✔ [2363/2369] Built BlockRates (6.4s)
+✔ [2364/2369] Built ExactTime (2.5s)
+✔ [2365/2369] Built Pairs (5.6s)
+✔ [2366/2369] Built Explicit (9.0s)
+✔ [2367/2369] Built LocalRays (7.7s)
+✔ [2368/2369] Built ExactTermination (2.2s)
+Build completed successfully (2369 jobs).
+All targets up-to-date (2369 jobs).

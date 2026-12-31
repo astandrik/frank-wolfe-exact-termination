@@ -1,0 +1,554 @@
+{
+  "FW.Exposes.common_of_reduction": {
+    "end": 103,
+    "file": "Relative.lean",
+    "sha256": "56110eca9db96bc5711b821d19cc2f0c58a9cde78f6165e7dafa77659a7d4262",
+    "start": 89
+  },
+  "FW.Exposes.contract": {
+    "end": 458,
+    "file": "Vertex.lean",
+    "sha256": "1c34ca4257c8b42ed940b0deeedd8fd5290211b4d40e2836dd5a6ef541773e03",
+    "start": 446
+  },
+  "FW.Exposes.distance_before": {
+    "end": 267,
+    "file": "Vertex.lean",
+    "sha256": "b4934d9b2fff0db4520b31a68915942a12e0e9a2c7122bf7029de41959446f3d",
+    "start": 261
+  },
+  "FW.Exposes.interval": {
+    "end": 414,
+    "file": "Vertex.lean",
+    "sha256": "a822c5cfc6c921a9216f6c49c0f358c6759947bdd3a61add12e72469365b2d06",
+    "start": 394
+  },
+  "FW.Exposes.prefix_power": {
+    "end": 521,
+    "file": "Vertex.lean",
+    "sha256": "40ff594d2757341a8e73876d95b3e14de7856fa9fa8e4872600313addb4f94e4",
+    "start": 510
+  },
+  "FW.Exposes.relative_floor": {
+    "end": 85,
+    "file": "Relative.lean",
+    "sha256": "75aeef4931f6f4970131134d0f1fc24bcc736fb4b77765a02b0d8af4b3169924",
+    "start": 58
+  },
+  "FW.Problem.energy_le": {
+    "end": 215,
+    "file": "Vertex.lean",
+    "sha256": "d9d0b4923a90dc45acd5fd1f5c1ba730f217e337797b0dcd9f6e85e026a6b5c2",
+    "start": 203
+  },
+  "FW.Quadratic.bound_of_gap": {
+    "end": 271,
+    "file": "Nonvertex.lean",
+    "sha256": "afc0b15a2b2cba4c0234a338190687bb2e9f3fcf9ee3468f688e6e11ee76a126",
+    "start": 259
+  },
+  "FW.Quadratic.candidate_count": {
+    "end": 388,
+    "file": "Nonvertex.lean",
+    "sha256": "9519661a9066f74f9b4c798b74c322f896642a7cf07d8de699637086a1fb42cb",
+    "start": 371
+  },
+  "FW.Quadratic.direct_near": {
+    "end": 89,
+    "file": "LocalRays.lean",
+    "sha256": "554ed33b1b00682d11a75663971b797c8f9ae885ecf34482176ec5c49594b488",
+    "start": 75
+  },
+  "FW.Quadratic.exists_unique_minimum": {
+    "end": 428,
+    "file": "Nonvertex.lean",
+    "sha256": "26d89b2d6f6c19a560f0f6c0d67153eef67fe80669cbd01ec83f1e7fa987f6cf",
+    "start": 419
+  },
+  "FW.Quadratic.face_horizon": {
+    "end": 224,
+    "file": "Pairs.lean",
+    "sha256": "f0deede820d5fdf65b698c6a6dbac95c0dc9b1047ae4ef15251ce7f6aec23c8c",
+    "start": 198
+  },
+  "FW.Quadratic.face_step": {
+    "end": 127,
+    "file": "Pairs.lean",
+    "sha256": "637557aa9bf38bdecabc8cfcd16d7070d345cfe31cd833c040817b6145aab14c",
+    "start": 112
+  },
+  "FW.Quadratic.finite_horizon": {
+    "end": 306,
+    "file": "Nonvertex.lean",
+    "sha256": "2107c0f5c77c4f1f93efae50a667fbf7770b75a06b5b10118b6df63de817a667",
+    "start": 296
+  },
+  "FW.Quadratic.interior_after": {
+    "end": 372,
+    "file": "Pairs.lean",
+    "sha256": "8109b8295c7672e75fadf5def5d382e201193e52c30ff7361b1224f267683f67",
+    "start": 358
+  },
+  "FW.Quadratic.last_gap_exact": {
+    "end": 407,
+    "file": "Nonvertex.lean",
+    "sha256": "e1c47fbce2ed242b2a8c1ba6a0a0c90be187c902c4c65351825083a8c0edb818",
+    "start": 398
+  },
+  "FW.Quadratic.near_failure": {
+    "end": 132,
+    "file": "LocalRays.lean",
+    "sha256": "2e9c26fa7819724ae34bca3386a76a5713c0fdb664d11c80b777a01880dc9194",
+    "start": 93
+  },
+  "FW.Quadratic.one_step_on_line": {
+    "end": 164,
+    "file": "LocalRays.lean",
+    "sha256": "037c5620f727bed524c91ecfcf2a4b7e2600fe6fd6c423c875fa05d160980f60",
+    "start": 136
+  },
+  "FW.Quadratic.pair_minimum": {
+    "end": 194,
+    "file": "Pairs.lean",
+    "sha256": "aad0ea86003e578f18d230f18696cd5b5ed5f99862669e91d16bd0e6c1b9d95a",
+    "start": 187
+  },
+  "FW.Quadratic.penultimate_pair": {
+    "end": 176,
+    "file": "Pairs.lean",
+    "sha256": "5e7f090c4900a5815bfb078e5818b713ba62a600f5d5c20ce84f88c7828b6bd8",
+    "start": 131
+  },
+  "FW.Quadratic.pointwise_iff": {
+    "end": 197,
+    "file": "LocalRays.lean",
+    "sha256": "b8632a1609ca9418568285c08ac9b31bc20cd732624fab77156608fc01d88293",
+    "start": 168
+  },
+  "FW.Quadratic.polytope_dichotomy": {
+    "end": 479,
+    "file": "Nonvertex.lean",
+    "sha256": "44de2ba5911f7f0947bd2efbf034ab310962aae024633b231aa14a5894273c64",
+    "start": 455
+  },
+  "FW.Quadratic.radius_on_hull": {
+    "end": 390,
+    "file": "Pairs.lean",
+    "sha256": "93ca0736caf0d7c76082dcfb6845c2ceaec81d065c66c89ac2f8356b16b6ea73",
+    "start": 374
+  },
+  "FW.Quadratic.suffix_linear": {
+    "end": 355,
+    "file": "Pairs.lean",
+    "sha256": "90159973fdb3c07eadef9e71a0c46e4c98f20f6c93d4ae94808fa6d67cb97024",
+    "start": 337
+  },
+  "FW.Quadratic.suffix_score": {
+    "end": 297,
+    "file": "Pairs.lean",
+    "sha256": "16d1b196b22e36f0f9fd3ca592caafeedcfe16788026d589194faf331fb0aad7",
+    "start": 257
+  },
+  "FW.Quadratic.support_suffix": {
+    "end": 234,
+    "file": "Pairs.lean",
+    "sha256": "70da451d7b4ca1f0d1460af060fdf951bc3e332f9fab7a4ae071ed7405a14496",
+    "start": 227
+  },
+  "FW.Quadratic.tightPairs_finite": {
+    "end": 33,
+    "file": "Pairs.lean",
+    "sha256": "6f97e3fe19441bd368f631542b9e6c0d193f2f98307abbc64f67cf6fcf9a7a60",
+    "start": 31
+  },
+  "FW.Quadratic.tightPairs_nonempty": {
+    "end": 110,
+    "file": "Pairs.lean",
+    "sha256": "bc21be0e96445baaa812d4ee50ecd076038b05c5705edcc3fc3f18f4f0fe245a",
+    "start": 78
+  },
+  "FW.Quadratic.tight_hull": {
+    "end": 75,
+    "file": "Pairs.lean",
+    "sha256": "22fa4139d1367f61468fc68ef3c4adf098e371bed43770b23443a6bdd8263827",
+    "start": 43
+  },
+  "FW.Quadratic.tight_linear": {
+    "end": 494,
+    "file": "Pairs.lean",
+    "sha256": "32a94fdaf7d0f191407ae0ea45d29afcc12997e8a4e58266deda4707c196b0fa",
+    "start": 460
+  },
+  "FW.Quadratic.two_horizons": {
+    "end": 438,
+    "file": "Pairs.lean",
+    "sha256": "e2fb4bff0f54bd99e251ae42bc57c3c0ce55dc659dcbbff1248743bae1883a94",
+    "start": 393
+  },
+  "FW.Quadratic.uniform_test": {
+    "end": 321,
+    "file": "Nonvertex.lean",
+    "sha256": "3758062772e6a04a5150e8af00f394e10095038d041ab9c5c60cf528735952cf",
+    "start": 310
+  },
+  "FW.Quartic.finite": {
+    "end": 201,
+    "file": "Slow.lean",
+    "sha256": "b1de351d80fbafeb4e2378d0baae4fb5c02eb1717a7b3b109681018e6d1495a8",
+    "start": 199
+  },
+  "FW.Quartic.gradient_lipschitz": {
+    "end": 574,
+    "file": "Slow.lean",
+    "sha256": "a088c0759818a25524cbf1ac7082a76b471cd3a1b29ae18656a2e2e3cf3b0a99",
+    "start": 565
+  },
+  "FW.Quartic.hasFDerivAt_cost": {
+    "end": 591,
+    "file": "Slow.lean",
+    "sha256": "9c396ebb115e5d7728dfbf24a4a8efb0e0aed2e8faf38bfc953fd9918188947c",
+    "start": 577
+  },
+  "FW.Quartic.no_absolute_geometric": {
+    "end": 538,
+    "file": "Slow.lean",
+    "sha256": "ffdfd3cd44f7ca8bc57634c60793b6d735f75b60c0c2afbca5a29adfd2c0f6c0",
+    "start": 527
+  },
+  "FW.Quartic.no_uniform_log": {
+    "end": 497,
+    "file": "Slow.lean",
+    "sha256": "67bcf6e5acccc1761753608526c9604dc3b328053e2fad61d8fd571fadc61738",
+    "start": 473
+  },
+  "FW.Quartic.not_strongConvexOn": {
+    "end": 609,
+    "file": "Slow.lean",
+    "sha256": "41f90a5cf8855d0f037e525422bce603d3fbf15e6e077a1865ad870d9ce89389",
+    "start": 597
+  },
+  "FW.Quartic.polynomial_error": {
+    "end": 524,
+    "file": "Slow.lean",
+    "sha256": "36608bdfb1a4c2d681286109194f825eb2135c7bdb965b2725297ce8daffc3a3",
+    "start": 501
+  },
+  "FW.Quartic.slow_error": {
+    "end": 454,
+    "file": "Slow.lean",
+    "sha256": "babcf4acd888d4539e29f1e09af0b991a7fce7400c6c5e594cf1be485fe60421",
+    "start": 442
+  },
+  "FW.Quartic.slow_family": {
+    "end": 673,
+    "file": "Slow.lean",
+    "sha256": "c721e03dddcc67460359cc6158b1064a192c5b6ad0d506b0d00204a1a6fb113b",
+    "start": 665
+  },
+  "FW.Quartic.strict_convex": {
+    "end": 171,
+    "file": "Slow.lean",
+    "sha256": "32bf98ab977ca04fb4a66d7ad1b40d341b2a7cd7361285438e844eadb8aed8b8",
+    "start": 154
+  },
+  "FW.Quartic.vertices": {
+    "end": 661,
+    "file": "Slow.lean",
+    "sha256": "155a8be958b6c2752741f1e0a091943d6eb1605c42dba06afc92d4679136f295",
+    "start": 642
+  },
+  "FW.absolute_geometric": {
+    "end": 679,
+    "file": "Vertex.lean",
+    "sha256": "4a576412840d2a8697b679c7dd86cdef28b2e5cb40a95a8c13e8a5a714d60b50",
+    "start": 667
+  },
+  "FW.block_reduction_iff": {
+    "end": 150,
+    "file": "Relative.lean",
+    "sha256": "f5d6e13d4dfd6254ac8c4131a143122a75e29ef951e9c4fcf9e33fd6d31cdccf",
+    "start": 124
+  },
+  "FW.exists_exposing_normal": {
+    "end": 25,
+    "file": "Explicit.lean",
+    "sha256": "7b8a698ea3ddca68e3fae7872080a221194abadc8226e99e9e61ca570078eecc",
+    "start": 21
+  },
+  "FW.exists_run": {
+    "end": 165,
+    "file": "Analysis.lean",
+    "sha256": "20e4c69693ebff0edfbe5e1e677c0c40235010238c511a3af9626bd5169da73f",
+    "start": 134
+  },
+  "FW.exposed_diameter": {
+    "end": 49,
+    "file": "Explicit.lean",
+    "sha256": "e1a8ca6ff7a6efdc60adc0c8926c57be02dbf3eb1b7936d4664b87c19eb6ec0c",
+    "start": 29
+  },
+  "FW.exposes_of_extreme": {
+    "end": 53,
+    "file": "Analysis.lean",
+    "sha256": "c4bb999d8769b127ab505d8e7fcce3dc07f8da4c6c67cc7cca10034d62141a05",
+    "start": 28
+  },
+  "FW.finite_hit": {
+    "end": 311,
+    "file": "Vertex.lean",
+    "sha256": "aa1b747816936b401a62d9a3d7d0a7b82de8f7a19aee525bee193f0560d77417",
+    "start": 284
+  },
+  "FW.geometric_error": {
+    "end": 664,
+    "file": "Vertex.lean",
+    "sha256": "b3820194d8547becd4dacc5ea08b34409252f7090e69abdccaaea1885d54bdca",
+    "start": 645
+  },
+  "FW.logarithmic_bound": {
+    "end": 558,
+    "file": "Vertex.lean",
+    "sha256": "b92bc8ddb7a3b51cf8095e3a5cd611a95a3acd560baf240fa72f9c54d8de68f7",
+    "start": 536
+  },
+  "FW.logarithmic_hit": {
+    "end": 566,
+    "file": "Vertex.lean",
+    "sha256": "2cd7de948e832af9cc9874a97cc03fa4a7812b5b89b9508de6f1ef4f1ecc948e",
+    "start": 562
+  },
+  "FW.nearly_unchanged": {
+    "end": 166,
+    "file": "Relative.lean",
+    "sha256": "59ada02d4653380d7a3283848fd2ad099bda30d682a48f04a13a870861246e6f",
+    "start": 154
+  },
+  "FW.polytope_finite": {
+    "end": 202,
+    "file": "Analysis.lean",
+    "sha256": "d64a3069f0db3984b372e447f4bf940843dcf04a3949a928d49ca2abebaf2e89",
+    "start": 189
+  },
+  "FW.polytope_logarithmic": {
+    "end": 227,
+    "file": "Analysis.lean",
+    "sha256": "9458c63034899c912d23ae59728e29973b3b8b435fe53d8df0d61992a47a8737",
+    "start": 206
+  },
+  "FW.prescribed_bound": {
+    "end": 70,
+    "file": "Explicit.lean",
+    "sha256": "085979e72506748da572d0517f761078e595702ee5dd826c0e2524fb48be951d",
+    "start": 53
+  },
+  "FW.problem_of_smooth": {
+    "end": 178,
+    "file": "Analysis.lean",
+    "sha256": "cabbd85f4b77320f8bd1a9562056dea77146d14387c33a88961c2b90317dc4c6",
+    "start": 168
+  },
+  "FW.smooth_upper": {
+    "end": 94,
+    "file": "Analysis.lean",
+    "sha256": "ede2c6dc39c8eab00cef8833f036d76c7cec394d51c60cdf0fc53b3bfd4aefc9",
+    "start": 56
+  },
+  "FW.strong_finite_hit": {
+    "end": 323,
+    "file": "Vertex.lean",
+    "sha256": "62ccffe22ef050e318da6fb96a9b43c937ac3badd2ac1c471d560ce3461ec6e0",
+    "start": 314
+  },
+  "FW.strong_lower": {
+    "end": 131,
+    "file": "Analysis.lean",
+    "sha256": "4e1c26510c4fc160d019d531fc7be60ce03ac4f867b9eba2c8c9be3ae67b8e9c",
+    "start": 98
+  },
+  "FW.uniform_relative_iff": {
+    "end": 120,
+    "file": "Relative.lean",
+    "sha256": "8d1dd0dad6af64ce9ea3f30366465addda848469de7eedd39dc9aba0e5e57eec",
+    "start": 107
+  },
+  "FrankWolfe.Tetra.FirstHit.arbitrary_runs": {
+    "end": 1173,
+    "file": "Tetra.lean",
+    "sha256": "211661f7c732fd3dfaedab045f57a1613a51ae2fd8e62d3fecebf3152ff601c0",
+    "start": 1140
+  },
+  "FrankWolfe.Tetra.absolute_not_relative": {
+    "end": 238,
+    "file": "Witness.lean",
+    "sha256": "6e175f7a855ec2a2155c2a3c369a3fde489e8afd405299d17c9b320c95bb6090",
+    "start": 224
+  },
+  "FrankWolfe.Tetra.exact_from": {
+    "end": 148,
+    "file": "Witness.lean",
+    "sha256": "05a3e27a889264794ddf2ee58c9cd394279a6f58783dad0461b05ce7b70110fb",
+    "start": 144
+  },
+  "FrankWolfe.Tetra.exact_hits": {
+    "end": 164,
+    "file": "Witness.lean",
+    "sha256": "9eb896924e99f9845bdbfe113ecb85f9eee601dc96e9311a13e43145f78eb47a",
+    "start": 159
+  },
+  "FrankWolfe.Tetra.exact_iff": {
+    "end": 142,
+    "file": "Witness.lean",
+    "sha256": "f2b3320b28edcfc3140533acabd29617f5918626bcae9d831590689ccf693c9a",
+    "start": 138
+  },
+  "FrankWolfe.Tetra.exact_orbit": {
+    "end": 156,
+    "file": "Witness.lean",
+    "sha256": "2153179cf401483486ef62fe0d84af1b66b9d9126e134a3dd01d4342f059e5a2",
+    "start": 150
+  },
+  "FrankWolfe.Tetra.exact_unbounded": {
+    "end": 193,
+    "file": "Witness.lean",
+    "sha256": "72be4b7c9f6646da354c349626d2caaf513b2f50da42272237ac3c7c7344649e",
+    "start": 179
+  },
+  "FrankWolfe.Tetra.feasible_iff": {
+    "end": 178,
+    "file": "Tetra.lean",
+    "sha256": "3cd18a34dedf07113671ee29952774f8392a0b7870c4099f223139ec2d36bdde",
+    "start": 154
+  },
+  "FrankWolfe.Tetra.full_run": {
+    "end": 92,
+    "file": "Witness.lean",
+    "sha256": "1ead226d0536851fc53e14cf85444ff05f739241022d9642b316bb603390d0bc",
+    "start": 77
+  },
+  "FrankWolfe.Tetra.grad_eq": {
+    "end": 109,
+    "file": "Witness.lean",
+    "sha256": "328e534de4d24b8c96808370b9d4bfcaa54fc3e7b96e546f227191f8442f6afa",
+    "start": 95
+  },
+  "FrankWolfe.Tetra.no_uniform_relative_rate": {
+    "end": 1080,
+    "file": "Tetra.lean",
+    "sha256": "c0762dc3b6a59f9039d7ef2e58cc8ef7121e2c3efe341e165f2ae6561c58e0e0",
+    "start": 1066
+  },
+  "FrankWolfe.Tetra.orbit_valid": {
+    "end": 1192,
+    "file": "Tetra.lean",
+    "sha256": "bbaf916a356f1dcaf4c3e7c3c67547866a91a970dafd04296e2a14c460d92f9b",
+    "start": 1182
+  },
+  "FrankWolfe.Tetra.pointwise_not_uniform": {
+    "end": 221,
+    "file": "Witness.lean",
+    "sha256": "ba9b8aace4fb60cc3c08a0796ca8af345434defaf375c64a9638b4e10de12da1",
+    "start": 210
+  },
+  "FrankWolfe.Tetra.precise_time": {
+    "end": 207,
+    "file": "Witness.lean",
+    "sha256": "f438bc913afbdea93c7f4ee50f58d16f09e0fcc5cc05ae49b3d81e590192079a",
+    "start": 196
+  },
+  "FrankWolfe.Tetra.reciprocal": {
+    "end": 1026,
+    "file": "Tetra.lean",
+    "sha256": "9737eda0f5e849071f4697c6a59dcff833cc8e211a36c4877b4ae628cbf27983",
+    "start": 1010
+  },
+  "FrankWolfe.Tetra.relative_supremum": {
+    "end": 39,
+    "file": "BlockRates.lean",
+    "sha256": "ab8bbb90e56243a98d23211308f50cdeba1d17ec0f0382affcd15adc1ea7e02d",
+    "start": 18
+  },
+  "FrankWolfe.Tetra.start_mem_interior": {
+    "end": 297,
+    "file": "Tetra.lean",
+    "sha256": "1c109d5863087cc16874808585571479d3658273a5a28e6d9136a57b3fd111c2",
+    "start": 278
+  },
+  "FrankWolfe.Tetra.step_iff": {
+    "end": 218,
+    "file": "Tetra.lean",
+    "sha256": "0463606d1ea55b7cc548292c3bdb8059e22ee998df2c9201b0a7a0503883350b",
+    "start": 210
+  },
+  "FrankWolfe.Tetra.tetra_problem": {
+    "end": 75,
+    "file": "Witness.lean",
+    "sha256": "fa96d47229879c65f538d1a2d7854a33440d266fc2b807d0e15a78b93336b178",
+    "start": 66
+  },
+  "FrankWolfe.Tetra.tetrahedron": {
+    "end": 928,
+    "file": "Tetra.lean",
+    "sha256": "ba926f3aa2fe338b581115d07d827b221e283fce5edb4d0e468c6675e1a57dcb",
+    "start": 918
+  },
+  "FrankWolfe.Tetra.unbounded": {
+    "end": 1062,
+    "file": "Tetra.lean",
+    "sha256": "72e21d62404c563af54492dee0ce1c2e3c4b622abcea4ebb17a496394061cdb5",
+    "start": 1038
+  },
+  "FrankWolfe.Tetra.vertex_iff_extreme": {
+    "end": 275,
+    "file": "Tetra.lean",
+    "sha256": "3da892358fac3327741ac598ab322fc62b538f44797f69376b457e56026b364f",
+    "start": 256
+  },
+  "PlanarFW.Quadratic.exists_run": {
+    "end": 633,
+    "file": "Plane.lean",
+    "sha256": "34ccd73188b9f9471e6e112e4590d6f56674d618dd4b4909ca6465afb6d36ad0",
+    "start": 628
+  },
+  "PlanarFW.Quadratic.uniform_hitting": {
+    "end": 784,
+    "file": "Plane.lean",
+    "sha256": "43c6b4b115f07282c63accc85e25d2f651d35423e3d5a329fa2e29bda803844a",
+    "start": 767
+  },
+  "PlanarFW.Run.bound": {
+    "end": 576,
+    "file": "Plane.lean",
+    "sha256": "218b2c5afe877028073b9c60e7445f879a5465a89c2a10e28624cd1bbaf52938",
+    "start": 571
+  },
+  "PlanarFW.Run.bound_of_linear_ne_zero": {
+    "end": 584,
+    "file": "Plane.lean",
+    "sha256": "11d0490f02b445de067b7355e713c6ea24c2c853befb1d1ab9320852b6652883",
+    "start": 578
+  },
+  "PlanarFW.Smooth.strip_bound": {
+    "end": 157,
+    "file": "PlanarOrder.lean",
+    "sha256": "1192bcf47192ae312570dc6bee022267c66b6e0d3046afba1520b2bc6ff277c6",
+    "start": 134
+  },
+  "PlanarFW.Smooth.uniform_hitting": {
+    "end": 212,
+    "file": "PlanarOrder.lean",
+    "sha256": "c18da90c03631b873d5e6cf9eb30c98ee4ec93a424a613864c1bb9308d30b06e",
+    "start": 197
+  },
+  "PlanarFW.uniform_hitting": {
+    "end": 593,
+    "file": "Plane.lean",
+    "sha256": "31c164cefb6c46bae6ed4e17b8250073d6c255d47710983e54c116e554b945bd",
+    "start": 588
+  },
+  "reciprocal_bounds": {
+    "end": 142,
+    "file": "Explicit.lean",
+    "sha256": "150811a39646e19a4db9fed8d1feabde9d32686a07636957ef829b4dec4f87a3",
+    "start": 128
+  }
+}
