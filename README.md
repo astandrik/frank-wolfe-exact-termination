@@ -1,5 +1,7 @@
 # Exact termination of Frank–Wolfe on polytopes
 
+[Preprint](https://www.alphaxiv.org/abs/2612.frank-wolfe-exact-termination) · [Article DOI](https://doi.org/10.83249/mfh3-9n35) · [Code](https://github.com/astandrik/frank-wolfe-exact-termination) · [v1.0.0](https://github.com/astandrik/frank-wolfe-exact-termination/releases/tag/v1.0.0) · [Release commit](https://github.com/astandrik/frank-wolfe-exact-termination/commit/ff509e476c981a0ceb7e58ae71e3db4d7449e2ac) · [Software DOI](https://doi.org/10.5281/zenodo.25835248) · [All versions](https://doi.org/10.5281/zenodo.25835247)
+
 **Anton Standrik** · [ORCID 0009-0004-3091-4951](https://orcid.org/0009-0004-3091-4951) · Preprint v1, 31 December 2026 · Software 1.0.0
 
 [Read the paper](exact-termination.pdf) · [Edit the LaTeX](exact-termination.tex) · [Lean entry point](lean/ExactTermination.lean) · [Formal scope](FORMAL.md) · [Fresh verification](verify.sh)

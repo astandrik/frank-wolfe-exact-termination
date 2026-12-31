@@ -7,6 +7,9 @@ authors:
     given-names: Anton
     orcid: "https://orcid.org/0009-0004-3091-4951"
 version: "1.0.0"
+date-released: "2026-12-31"
+doi: "10.5281/zenodo.25835248"
+repository-code: "https://github.com/astandrik/frank-wolfe-exact-termination"
 license: MIT
 abstract: >-
   This Lean 4 project studies exact termination of classical Frank–Wolfe with a vertex oracle. It includes results on finite hitting times, vertex minimizers and a fixed tetrahedron with no common termination time. Python scripts check first hits, relative errors and examples with exact arithmetic.
@@ -28,3 +31,6 @@ references:
         given-names: Anton
         orcid: "https://orcid.org/0009-0004-3091-4951"
     license: CC-BY-4.0
+    year: 2026
+    doi: "10.83249/mfh3-9n35"
+    url: "https://www.alphaxiv.org/abs/2612.frank-wolfe-exact-termination"
